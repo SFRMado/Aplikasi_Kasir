@@ -60,7 +60,7 @@ Programming language that are used in these project
 </h2>
 
 <p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=20&duration=3000&pause=500&color=AAAAAA&center=true&vCenter=true&width=900&lines=Break+the+rules.;Redefine+the+system.;Control+the+flow." />
+  <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=20&duration=3000&pause=500&color=AAAAAA&center=true&vCenter=true&width=900&lines=Surpass+the+rules.;Redefine+the+system.;Control+the+flow." />
 </p>
 
 ---
@@ -74,5 +74,5 @@ Programming language that are used in these project
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=18&duration=3000&pause=1000&color=555555&center=true&vCenter=true&width=400&lines=~+floating+in+the+void+~;~+crafted+by+SFR+~" />
+  <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=18&duration=3000&pause=1000&color=555555&center=true&vCenter=true&width=400&lines=~+Sitting+in+the+darkness+abyss+~;~+crafted+by+SFR+~" />
 </p>
