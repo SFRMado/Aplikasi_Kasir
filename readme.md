@@ -74,5 +74,5 @@ Programming language that are used in these project
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=18&duration=3000&pause=1000&color=555555&center=true&vCenter=true&width=500&lines=~+In+the+Darkness+Abyss+,+Shallow+,+Empty+,+and+Broken+World+~;~+crafted+by+SFR+~" />
+  <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=18&duration=3000&pause=1000&color=555555&center=true&vCenter=true&width=400&lines=~+In+the+Darkness+Abyss+,+Shallow+,+Empty+,+and+Broken+World+~;~+crafted+by+SFR+~" />
 </p>
