@@ -1,13 +1,30 @@
 <!-- ===================== -->
-<!-- 🌌 HERO ANIMATION -->
+<!-- 🌌 FUTURISTIC HEADER -->
+<!-- ===================== -->
+
+<h1 align="center">
+  <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=35&duration=2500&pause=800&color=00F7FF&center=true&vCenter=true&width=900&lines=✨+PROJEK+2;🚀+SYSTEM+OF+THE+FUTURE;⚡+ELEGANT+%7C+POWERFUL+%7C+DYNAMIC" />
+</h1>
+
+<!-- ===================== -->
+<!-- 🧠 POP-UP WELCOME TEXT -->
 <!-- ===================== -->
 
 <p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=28&duration=3000&color=00F7FF&center=true&vCenter=true&width=800&lines=✨+Welcome+to+Projek2;🚀+Innovative+System+Experience;⚡+Elegant+%7C+Powerful+%7C+Dynamic" />
+  <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=40&duration=500&pause=300&color=FFFFFF&center=true&vCenter=true&width=800&lines=W;W+E;W+E+L;W+E+L+C;W+E+L+C+O;W+E+L+C+O+M;W+E+L+C+O+M+E" />
 </p>
 
+---
+
+<!-- ===================== -->
+<!-- 🏷️ INTERACTIVE BADGES -->
+<!-- ===================== -->
+
 <p align="center">
-  <img src="https://media.giphy.com/media/3o7aD2saalBwwftBIY/giphy.gif" width="300"/>
+  <img src="https://img.shields.io/badge/STATUS-ACTIVE-00F7FF?style=for-the-badge&logo=github"/>
+  <img src="https://img.shields.io/badge/BUILD-STABLE-0AFF99?style=for-the-badge&logo=vercel"/>
+  <img src="https://img.shields.io/badge/POWERED%20BY-PYTHON-FFD43B?style=for-the-badge&logo=python"/>
+  <img src="https://img.shields.io/badge/UI-FUTURISTIC-blueviolet?style=for-the-badge"/>
 </p>
 
 ---
@@ -18,12 +35,15 @@
 ---
 
 ## 🧭 Tentang Projek
-Projek ini adalah sebuah sistem yang dirancang untuk memberikan pengalaman **interaktif, efisien, dan modern** dalam pengolahan data.
+
+Projek ini adalah sebuah sistem yang dirancang untuk memberikan pengalaman  
+**interaktif, efisien, modern, dan futuristik** dalam pengolahan data.
 
 ✨ Fokus utama:
-- Performa cepat ⚡
-- Tampilan elegan 🎨
-- Struktur kode rapi 🧩
+- ⚡ Performa cepat
+- 🎨 Tampilan elegan
+- 🧩 Struktur kode rapi
+- 🚀 Pengalaman user modern
 
 ---
 
@@ -41,10 +61,10 @@ Projek ini adalah sebuah sistem yang dirancang untuk memberikan pengalaman **int
 
 ---
 
-## 🎥 Preview Animasi
+## 🎥 Preview Cinematic
 
 <p align="center">
-  <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" width="500"/>
+  <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" width="600"/>
 </p>
 
 ---
@@ -53,22 +73,8 @@ Projek ini adalah sebuah sistem yang dirancang untuk memberikan pengalaman **int
 
 <p align="center">
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-00758F?style=for-the-badge&logo=mysql&logoColor=white)
-![Tkinter](https://img.shields.io/badge/Tkinter-GUI-blue?style=for-the-badge)
+<img src="https://skillicons.dev/icons?i=python,mysql,git,github,vscode" />
 
 </p>
 
 ---
-
-## ⚙️ Cara Menjalankan
-
-```bash
-# Clone repository
-git clone https://github.com/username/projek2.git
-
-# Masuk ke folder
-cd projek2
-
-# Jalankan program
-python main.py
