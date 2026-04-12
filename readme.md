@@ -3,7 +3,7 @@
 <!-- ===================== -->
 
 <h1 align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=35&duration=2500&pause=800&color=00F7FF&center=true&vCenter=true&width=900&lines=✨+PROJEK+2;🚀+SYSTEM+OF+THE+FUTURE;⚡+ELEGANT+%7C+POWERFUL+%7C+DYNAMIC" />
+  <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=35&duration=2500&pause=800&color=00F7FF&center=true&vCenter=true&width=900&lines=✨+APLIKASI+KASIR;🚀+SYSTEM+OF+THE+CASHIER;⚡+ELEGANT+%7C+&+%7C+POWERFUL" />
 </h1>
 
 <!-- ===================== -->
@@ -29,7 +29,7 @@
 
 ---
 
-# 🌟 PROJEK 2
+# 🌟 APLIKASI KASIR
 > _“A system crafted with logic, beauty, and purpose.”_
 
 ---
