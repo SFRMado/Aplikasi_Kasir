@@ -3,7 +3,7 @@
 <!-- ===================== -->
 
 <h1 align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=35&duration=2500&pause=800&color=00F7FF&center=true&vCenter=true&width=900&lines=✨+APLIKASI+KASIR;🚀+SYSTEM+OF+THE+CASHIER;⚡+ELEGANT+%7C+&+%7C+POWERFUL" />
+  <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=35&duration=2500&pause=800&color=00F7FF&center=true&vCenter=true&width=900&lines=✨+APLIKASI+KASIR;🚀+SYSTEM+OF+THE+CASHIER;⚡+ELEGANT+%7C+%26+%7C+POWERFUL" />
 </h1>
 
 <!-- ===================== -->
@@ -72,9 +72,29 @@ Projek ini adalah sebuah sistem yang dirancang untuk memberikan pengalaman
 ## 🛠️ Teknologi yang Digunakan
 
 <p align="center">
-
-<img src="https://skillicons.dev/icons?i=python,mysql,git,github,vscode" />
-
+  <img src="https://skillicons.dev/icons?i=python,mysql,git,github,vscode" />
 </p>
 
 ---
+
+<!-- ===================== -->
+<!-- 🗡️ CINEMATIC CREED TEXT -->
+<!-- ===================== -->
+
+<h2 align="center">
+  <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=28&duration=2000&pause=1000&color=FF0000&center=true&vCenter=true&width=900&lines=Nothing+Is+True...;Everything+Is+Permitted." />
+</h2>
+
+<p align="center">
+  <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=20&duration=3000&pause=500&color=AAAAAA&center=true&vCenter=true&width=900&lines=Break+the+rules.;Redefine+the+system.;Control+the+flow." />
+</p>
+
+---
+
+<!-- ===================== -->
+<!-- 🌊 FUTURISTIC FOOTER -->
+<!-- ===================== -->
+
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:FF0000,100:000000&height=140&section=footer"/>
+</p>
