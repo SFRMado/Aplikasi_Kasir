@@ -59,16 +59,6 @@ Projek ini adalah sebuah sistem yang dirancang untuk memberikan pengalaman
 - 🔸 Sistem modular
 - 🔸 Optimisasi performa
 
----
-
-## 🎥 Preview Cinematic
-
-<p align="center">
-  <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" width="600"/>
-</p>
-
----
-
 ## 🛠️ Teknologi yang Digunakan
 
 <p align="center">
@@ -97,4 +87,16 @@ Projek ini adalah sebuah sistem yang dirancang untuk memberikan pengalaman
 
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:FF0000,100:000000&height=140&section=footer"/>
+</p>
+
+<!-- ===================== -->
+<!-- ✨ FLOATING SFR EFFECT -->
+<!-- ===================== -->
+
+<p align="center">
+  <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=35&duration=2000&pause=500&color=00F7FF&center=true&vCenter=true&width=300&lines=SFR;S+F+R;SFR;S+F+R" />
+</p>
+
+<p align="center">
+  <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=18&duration=3000&pause=1000&color=555555&center=true&vCenter=true&width=400&lines=~+floating+in+the+void+~;~+crafted+by+SFR+~" />
 </p>
