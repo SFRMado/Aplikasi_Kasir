@@ -892,6 +892,8 @@ class BarcodeOptionDialog:
         self.dialog = tk.Toplevel(self.parent)
         self.dialog.title("Pilih Metode Input")
         self.dialog.configure(bg='#0A0F1E')
+        self.dialog.transient(self.parent)  # Set as child of parent
+        self.dialog.grab_set()  # Make modal
         
         width = 600
         height = 500
@@ -900,6 +902,9 @@ class BarcodeOptionDialog:
         x = (screen_width - width) // 2
         y = (screen_height - height) // 2
         self.dialog.geometry(f"{width}x{height}+{x}+{y}")
+        
+        # Add protocol handler for X button
+        self.dialog.protocol("WM_DELETE_WINDOW", self.dialog.destroy)
         
         main_frame = tk.Frame(self.dialog, bg='#0A0F1E')
         main_frame.pack(fill=tk.BOTH, expand=True, padx=20, pady=20)
@@ -933,22 +938,33 @@ class BarcodeOptionDialog:
         cancel_btn = tk.Button(button_frame, text="❌ BATAL", 
                               font=("Inter", 12, "bold"),
                               bg='#EF4444', fg='#FFFFFF', cursor="hand2", 
-                              relief=tk.FLAT, command=self.dialog.destroy)
+                              relief=tk.FLAT, command=self.close_dialog)
         cancel_btn.pack(pady=20, padx=20, fill='x', ipady=10)
     
+    def close_dialog(self):
+        """Safe dialog close"""
+        try:
+            self.dialog.grab_release()
+        except:
+            pass
+        try:
+            self.dialog.destroy()
+        except:
+            pass
+    
     def scan_with_camera(self):
-        self.dialog.destroy()
+        self.close_dialog()
         CameraSelectionDialog(self.parent, self.start_scanner)
     
     def start_scanner(self, camera_id, backend, camera_name, ip_config=None):
         BarcodeCameraScanner(self.parent, self.on_complete, camera_id, backend, camera_name, ip_config)
     
     def manual_input(self):
-        self.dialog.destroy()
+        self.close_dialog()
         BarcodeManualInput(self.parent, self.on_complete)
     
     def input_product_name(self):
-        self.dialog.destroy()
+        self.close_dialog()
         ProductNameInput(self.parent, self.on_complete)
 
 class BarcodeCameraScanner:
@@ -1604,17 +1620,36 @@ class BarcodeCameraScanner:
 
             self.window.destroy()
 
+class ProductPreviewDialog:
+    """Auto-confirm and add product to cart immediately"""
+    def __init__(self, parent, product_id, product_name, price, quantity, on_confirm):
+        self.parent = parent
+        self.product_id = product_id
+        self.product_name = product_name
+        self.price = price
+        self.quantity = quantity
+        self.on_confirm = on_confirm
+        
+        # ✅ AUTO-CONFIRM: Immediately add to cart without showing dialog
+        if self.on_confirm:
+            self.on_confirm()
+
 class BarcodeManualInput:
+    """Manual barcode entry with auto-add to cart"""
     def __init__(self, parent, on_complete):
         self.parent = parent
         self.on_complete = on_complete
+        self.auto_confirm_id = None
         self.setup_ui()
     
     def setup_ui(self):
         self.window = tk.Toplevel(self.parent)
         self.window.title("Input Barcode Manual")
         self.window.configure(bg='#0A0F1E')
+        self.window.transient(self.parent)  # Set as child of parent
+        self.window.grab_set()  # Make modal
         
+        # Standard window size
         width = 500
         height = 400
         screen_width = self.window.winfo_screenwidth()
@@ -1622,6 +1657,9 @@ class BarcodeManualInput:
         x = (screen_width - width) // 2
         y = (screen_height - height) // 2
         self.window.geometry(f"{width}x{height}+{x}+{y}")
+        
+        # Add protocol handler for X button
+        self.window.protocol("WM_DELETE_WINDOW", self.close_window)
         
         main_frame = tk.Frame(self.window, bg='#0A0F1E')
         main_frame.pack(fill=tk.BOTH, expand=True, padx=30, pady=30)
@@ -1636,6 +1674,8 @@ class BarcodeManualInput:
                                       bg='#1E293B', fg='#F1F5F9',
                                       relief=tk.FLAT, highlightthickness=2)
         self.barcode_entry.pack(pady=5, fill='x', ipady=10)
+        self.barcode_entry.bind('<Return>', lambda e: self.submit_barcode())
+        self.barcode_entry.focus()
         
         tk.Label(main_frame, text="Quantity:", 
                 font=("Inter", 11), bg='#0A0F1E', fg='#CBD5E1').pack(anchor='w', pady=(10,0))
@@ -1643,7 +1683,7 @@ class BarcodeManualInput:
         qty_frame = tk.Frame(main_frame, bg='#0A0F1E')
         qty_frame.pack(fill=tk.X, pady=5)
         
-        self.qty_var = tk.StringVar(value="1")
+        self.qty_var = tk.StringVar(value="1", master=self.window)
         self.qty_entry = tk.Entry(qty_frame, textvariable=self.qty_var, 
                                   font=("Inter", 14), width=10,
                                   bg='#1E293B', fg='#F1F5F9',
@@ -1667,10 +1707,20 @@ class BarcodeManualInput:
         tk.Button(button_frame, text="❌ BATAL", 
                  font=("Inter", 12, "bold"),
                  bg='#EF4444', fg='#FFFFFF', cursor="hand2",
-                 command=self.window.destroy).pack(side=tk.RIGHT, expand=True, fill='x', padx=5, ipady=8)
-        
-        self.barcode_entry.bind('<Return>', lambda e: self.submit_barcode())
-        self.barcode_entry.focus()
+                 command=self.close_window).pack(side=tk.RIGHT, expand=True, fill='x', padx=5, ipady=8)
+    
+    def close_window(self):
+        """Safe window close"""
+        if self.auto_confirm_id:
+            self.window.after_cancel(self.auto_confirm_id)
+        try:
+            self.window.grab_release()
+        except:
+            pass
+        try:
+            self.window.destroy()
+        except:
+            pass
     
     def increase_qty(self):
         try:
@@ -1695,23 +1745,55 @@ class BarcodeManualInput:
             quantity = 1
         
         if barcode:
-            if self.on_complete:
-                self.on_complete(barcode, quantity)
-            self.window.destroy()
+            # Look up product from barcode
+            try:
+                result = execute_query(
+                    "SELECT id_barang, nama_barang, harga, foto FROM barang WHERE barcode = %s OR id_barang = %s",
+                    (barcode, barcode if barcode.isdigit() else 0),
+                    fetch=True
+                )
+                
+                if result:
+                    product = result[0]
+                    product_id, product_name, price, foto_data = product[0], product[1], product[2], product[3] if len(product) > 3 else None
+                    
+                    # ✅ AUTO-ADD TO CART: Schedule auto-confirm after 600ms for user visibility
+                    if self.auto_confirm_id:
+                        self.window.after_cancel(self.auto_confirm_id)
+                    
+                    self.auto_confirm_id = self.window.after(600, 
+                        lambda: self.auto_confirm(barcode, quantity))
+                else:
+                    messagebox.showerror("Error", f"Produk dengan barcode '{barcode}' tidak ditemukan!")
+                    self.barcode_entry.select_range(0, len(barcode))
+                    self.barcode_entry.focus()
+            except Exception as e:
+                messagebox.showerror("Error", f"Error mencari produk: {e}")
         else:
             messagebox.showwarning("Peringatan", "Masukkan barcode!")
+    
+    def auto_confirm(self, barcode, quantity):
+        """Auto-add to cart and close dialog"""
+        if self.on_complete:
+            self.on_complete(barcode, quantity)
+        self.close_window()
 
 class ProductNameInput:
+    """Product name entry with auto-add to cart"""
     def __init__(self, parent, on_complete):
         self.parent = parent
         self.on_complete = on_complete
+        self.auto_confirm_id = None
         self.setup_ui()
     
     def setup_ui(self):
         self.window = tk.Toplevel(self.parent)
         self.window.title("Input Nama Produk")
         self.window.configure(bg='#0A0F1E')
+        self.window.transient(self.parent)  # Set as child of parent
+        self.window.grab_set()  # Make modal
         
+        # Standard window size
         width = 500
         height = 400
         screen_width = self.window.winfo_screenwidth()
@@ -1719,6 +1801,9 @@ class ProductNameInput:
         x = (screen_width - width) // 2
         y = (screen_height - height) // 2
         self.window.geometry(f"{width}x{height}+{x}+{y}")
+        
+        # Add protocol handler for X button
+        self.window.protocol("WM_DELETE_WINDOW", self.close_window)
         
         main_frame = tk.Frame(self.window, bg='#0A0F1E')
         main_frame.pack(fill=tk.BOTH, expand=True, padx=30, pady=30)
@@ -1733,6 +1818,8 @@ class ProductNameInput:
                                       bg='#1E293B', fg='#F1F5F9',
                                       relief=tk.FLAT, highlightthickness=2)
         self.product_entry.pack(pady=5, fill='x', ipady=10)
+        self.product_entry.bind('<Return>', lambda e: self.submit_product())
+        self.product_entry.focus()
         
         tk.Label(main_frame, text="Quantity:", 
                 font=("Inter", 11), bg='#0A0F1E', fg='#CBD5E1').pack(anchor='w', pady=(10,0))
@@ -1740,7 +1827,7 @@ class ProductNameInput:
         qty_frame = tk.Frame(main_frame, bg='#0A0F1E')
         qty_frame.pack(fill=tk.X, pady=5)
         
-        self.qty_var = tk.StringVar(value="1")
+        self.qty_var = tk.StringVar(value="1", master=self.window)
         self.qty_entry = tk.Entry(qty_frame, textvariable=self.qty_var, 
                                   font=("Inter", 14), width=10,
                                   bg='#1E293B', fg='#F1F5F9',
@@ -1764,10 +1851,20 @@ class ProductNameInput:
         tk.Button(button_frame, text="❌ BATAL", 
                  font=("Inter", 12, "bold"),
                  bg='#EF4444', fg='#FFFFFF', cursor="hand2",
-                 command=self.window.destroy).pack(side=tk.RIGHT, expand=True, fill='x', padx=5, ipady=8)
-        
-        self.product_entry.bind('<Return>', lambda e: self.submit_product())
-        self.product_entry.focus()
+                 command=self.close_window).pack(side=tk.RIGHT, expand=True, fill='x', padx=5, ipady=8)
+    
+    def close_window(self):
+        """Safe window close"""
+        if self.auto_confirm_id:
+            self.window.after_cancel(self.auto_confirm_id)
+        try:
+            self.window.grab_release()
+        except:
+            pass
+        try:
+            self.window.destroy()
+        except:
+            pass
     
     def increase_qty(self):
         try:
@@ -1792,11 +1889,115 @@ class ProductNameInput:
             quantity = 1
         
         if product_name:
-            if self.on_complete:
-                self.on_complete(product_name, quantity)
-            self.window.destroy()
+            # Look up product from name
+            try:
+                result = execute_query(
+                    "SELECT id_barang, nama_barang, harga, foto FROM barang WHERE nama_barang LIKE %s",
+                    (f"%{product_name}%",),
+                    fetch=True
+                )
+                
+                if result:
+                    if len(result) > 1:
+                        # Multiple products found - show selection dialog
+                        self.show_product_selection(result, quantity)
+                    else:
+                        # Single product found - auto-add
+                        product = result[0]
+                        product_id, name, price, foto_data = product[0], product[1], product[2], product[3] if len(product) > 3 else None
+                        
+                        # ✅ AUTO-ADD TO CART: Schedule auto-confirm after 600ms for user visibility
+                        if self.auto_confirm_id:
+                            self.window.after_cancel(self.auto_confirm_id)
+                        
+                        self.auto_confirm_id = self.window.after(600, 
+                            lambda: self.auto_confirm(product_name, quantity))
+                else:
+                    messagebox.showerror("Error", f"Produk '{product_name}' tidak ditemukan!")
+            except Exception as e:
+                messagebox.showerror("Error", f"Error mencari produk: {e}")
         else:
             messagebox.showwarning("Peringatan", "Masukkan nama produk!")
+    
+    def auto_confirm(self, product_name, quantity):
+        """Auto-add to cart and close dialog"""
+        if self.on_complete:
+            self.on_complete(product_name, quantity)
+        self.close_window()
+    
+    def show_product_selection(self, results, quantity):
+        """Show selection dialog when multiple products found"""
+        selection_window = tk.Toplevel(self.parent)
+        selection_window.title("Pilih Produk")
+        selection_window.configure(bg='#0A0F1E')
+        selection_window.transient(self.parent)
+        selection_window.grab_set()
+        
+        width = 600
+        height = 400
+        screen_width = selection_window.winfo_screenwidth()
+        screen_height = selection_window.winfo_screenheight()
+        x = (screen_width - width) // 2
+        y = (screen_height - height) // 2
+        selection_window.geometry(f"{width}x{height}+{x}+{y}")
+        
+        main_frame = tk.Frame(selection_window, bg='#0A0F1E')
+        main_frame.pack(fill=tk.BOTH, expand=True, padx=20, pady=20)
+        
+        tk.Label(main_frame, text="⚠️  PILIH PRODUK (Ditemukan Multiple)", 
+                font=("Inter", 14, "bold"),
+                bg='#0A0F1E', fg='#FFB347').pack(pady=(0, 15))
+        
+        # Listbox for product selection
+        listbox_frame = tk.Frame(main_frame, bg='#0A0F1E')
+        listbox_frame.pack(fill=tk.BOTH, expand=True, pady=10)
+        
+        scrollbar = tk.Scrollbar(listbox_frame)
+        scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
+        
+        listbox = tk.Listbox(listbox_frame, bg='#1E293B', fg='#F1F5F9', 
+                            font=("Inter", 11), yscrollcommand=scrollbar.set)
+        scrollbar.config(command=listbox.yview)
+        listbox.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+        
+        # Add items to listbox
+        for product in results:
+            product_id, name, price = product[0], product[1], product[2]
+            listbox.insert(tk.END, f"[{product_id}] {name} - Rp {price:,.0f}")
+        
+        def select_product():
+            selection = listbox.curselection()
+            if selection:
+                product = results[selection[0]]
+                product_id, name, price, foto_data = product[0], product[1], product[2], product[3] if len(product) > 3 else None
+                
+                # ✅ AUTO-ADD TO CART: Schedule auto-confirm after 600ms for user visibility
+                if self.auto_confirm_id:
+                    self.window.after_cancel(self.auto_confirm_id)
+                
+                self.auto_confirm_id = self.window.after(600, 
+                    lambda: self.auto_confirm(name, quantity))
+            
+            try:
+                selection_window.grab_release()
+            except:
+                pass
+            try:
+                selection_window.destroy()
+            except:
+                pass
+        
+        button_frame = tk.Frame(main_frame, bg='#0A0F1E')
+        button_frame.pack(fill=tk.X, pady=15)
+        
+        tk.Button(button_frame, text="✅ PILIH", 
+                 font=("Inter", 12, "bold"),
+                 bg='#10B981', fg='#FFFFFF', cursor="hand2",
+                 command=select_product).pack(side=tk.LEFT, expand=True, fill='x', padx=5, ipady=8)
+        tk.Button(button_frame, text="❌ BATAL", 
+                 font=("Inter", 12, "bold"),
+                 bg='#EF4444', fg='#FFFFFF', cursor="hand2",
+                 command=lambda: (selection_window.destroy(), self.close_window())).pack(side=tk.RIGHT, expand=True, fill='x', padx=5, ipady=8)
 
 class HeaderComponent:
     def __init__(self, parent):
@@ -2172,26 +2373,38 @@ class DashboardKasir:
     def logout(self):
         if messagebox.askyesno("Logout", "Yakin logout?"):
             try:
-                base_path = os.path.dirname(os.path.abspath(__file__))
-                main_path = os.path.join(base_path, "main.py")
-                
-                if os.path.exists(main_path):
-                    creation_flags = subprocess.CREATE_NEW_PROCESS_GROUP if sys.platform == 'win32' else 0
-                    subprocess.Popen(
-                        [sys.executable, main_path],
-                        cwd=base_path,
-                        creationflags=creation_flags
-                    )
-                
                 self.root.destroy()
-                sys.exit(0)
+                
+                sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+                
+                try:
+                    from login import Login
+                    
+                    new_root = tk.Tk()
+                    try:
+                        new_root.iconbitmap('assets/img/cashier.ico')
+                    except:
+                        pass
+                    
+                    login_app = Login(new_root)
+                    new_root.mainloop()
+                    
+                except ImportError as ie:
+                    print(f"Import error: {ie}")
+                    try:
+                        from login import run as run_login
+                        run_login()
+                    except:
+                        messagebox.showerror("Error", "Failed to load login screen")
+                        sys.exit(1)
+                    
             except Exception as e:
                 print(f"Logout error: {e}")
                 try:
                     self.root.destroy()
                 except:
                     pass
-                sys.exit(0)
+                sys.exit(1)
 if __name__ == '__main__':
     root = tk.Tk()
     try:

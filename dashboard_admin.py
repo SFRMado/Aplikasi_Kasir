@@ -5,6 +5,7 @@ import csv
 import sys
 import subprocess
 import os
+import time
 from dateutil.relativedelta import relativedelta
 from db import connect_db
 from mysql.connector import Error
@@ -136,6 +137,10 @@ class Dashboard:
         self.card_labels = []
         
         self.chart_values = []
+        
+        # F11 Fullscreen mode
+        self.is_fullscreen = False
+        self.root.bind('<F11>', self.toggle_fullscreen)
         
         self.setup_ui()
         
@@ -689,6 +694,10 @@ class Dashboard:
         if "invalid command name" not in str(exc):
             messagebox.showerror("Error", f"Terjadi kesalahan: {val}")
     
+    def toggle_fullscreen(self, event=None):
+        """Toggle fullscreen mode with F11 key"""
+        self.is_fullscreen = not self.is_fullscreen
+        self.root.attributes('-fullscreen', self.is_fullscreen)
     
     def show_products(self):
         """Display responsive products/barang view"""
@@ -1447,26 +1456,38 @@ class Dashboard:
         """Logout from application"""
         if messagebox.askyesno("Konfirmasi", "Yakin ingin logout?"):
             try:
-                base_path = os.path.dirname(os.path.abspath(__file__))
-                login_path = os.path.join(base_path, "login.py")
-                
-                if os.path.exists(login_path):
-                    creation_flags = subprocess.CREATE_NEW_PROCESS_GROUP if sys.platform == 'win32' else 0
-                    subprocess.Popen(
-                        [sys.executable, login_path],
-                        cwd=base_path,
-                        creationflags=creation_flags
-                    )
-                
                 self.root.destroy()
-                sys.exit(0)
+                
+                sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+                
+                try:
+                    from login import Login
+                    
+                    new_root = tk.Tk()
+                    try:
+                        new_root.iconbitmap('assets/img/cashier.ico')
+                    except:
+                        pass
+                    
+                    login_app = Login(new_root)
+                    new_root.mainloop()
+                    
+                except ImportError as ie:
+                    print(f"Import error: {ie}")
+                    try:
+                        from login import run as run_login
+                        run_login()
+                    except:
+                        messagebox.showerror("Error", "Failed to load login screen")
+                        sys.exit(1)
+                    
             except Exception as e:
                 print(f"Logout error: {e}")
                 try:
                     self.root.destroy()
                 except:
                     pass
-                sys.exit(0)
+                sys.exit(1)
     
     
     def refresh_all_data(self):

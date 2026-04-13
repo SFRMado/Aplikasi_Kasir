@@ -459,13 +459,43 @@ class IntroductionScreen:
 
 if __name__ == '__main__':
     print("🟢 [DEBUG] main.py __main__ block executed")  # DEBUG
-    intro_root = tk.Tk()
-    try:
-        intro_root.iconbitmap('assets/img/cashier.ico')
-    except:
-        pass
-    print("🟢 [DEBUG] Creating IntroductionScreen instance")  # DEBUG
-    intro = IntroductionScreen(intro_root)
-    print("🟢 [DEBUG] Starting mainloop")  # DEBUG
-    intro_root.mainloop()
-    print("🟢 [DEBUG] mainloop ended")  # DEBUG
+    
+    show_login = "--show-login" in sys.argv
+    print(f"🟢 [DEBUG] show_login={show_login}, sys.argv={sys.argv}")  # DEBUG
+    
+    if show_login:
+        print("🟢 [DEBUG] Skipping intro, going directly to login")  # DEBUG
+        try:
+            if run_login:
+                run_login()
+            else:
+                base_path = os.path.dirname(os.path.abspath(__file__))
+                login_path = os.path.join(base_path, "login.py")
+                
+                if os.path.exists(login_path):
+                    if sys.platform == 'win32':
+                        subprocess.Popen(
+                            [sys.executable, login_path],
+                            creationflags=subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.DETACHED_PROCESS
+                        )
+                    else:
+                        subprocess.Popen([sys.executable, login_path])
+                else:
+                    messagebox.showerror("Error", "Login module not found!")
+                    sys.exit(1)
+        except Exception as e:
+            print(f"Error launching login: {e}")
+            messagebox.showerror("Error", f"Failed to launch login:\n{str(e)}")
+            sys.exit(1)
+    else:
+        print("🟢 [DEBUG] Showing intro screen")  # DEBUG
+        intro_root = tk.Tk()
+        try:
+            intro_root.iconbitmap('assets/img/cashier.ico')
+        except:
+            pass
+        print("🟢 [DEBUG] Creating IntroductionScreen instance")  # DEBUG
+        intro = IntroductionScreen(intro_root)
+        print("🟢 [DEBUG] Starting mainloop")  # DEBUG
+        intro_root.mainloop()
+        print("🟢 [DEBUG] mainloop ended")  # DEBUG
