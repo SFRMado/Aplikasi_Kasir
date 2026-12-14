@@ -286,241 +286,342 @@ MySQL menyimpan katalog dan transaksi dengan transaksi atomic, relasi, constrain
 
 <a id="system-architecture"></a>
 
+<table>
+<tr>
+<td width="25%" align="center" valign="top">
+
+**◉ INTERFACE**
+
+<sub>Presentation plane</sub>
+
+`Desktop UI`  
+`Event handling`  
+`State feedback`
+
+</td>
+<td width="25%" align="center" valign="top">
+
+**⬡ APPLICATION**
+
+<sub>Decision plane</sub>
+
+`Use cases`  
+`Validation`  
+`Business rules`
+
+</td>
+<td width="25%" align="center" valign="top">
+
+**◆ DATA ACCESS**
+
+<sub>Persistence plane</sub>
+
+`Repositories`  
+`Transactions`  
+`Schema contracts`
+
+</td>
+<td width="25%" align="center" valign="top">
+
+**◇ INFRASTRUCTURE**
+
+<sub>Runtime plane</sub>
+
+`MySQL`  
+`Configuration`  
+`Logging`
+
+</td>
+</tr>
+</table>
+
+> **Prinsip desain:** UI tidak boleh mengakses database secara langsung. Setiap aksi pengguna melewati lapisan aplikasi untuk validasi dan pemrosesan sebelum berkomunikasi dengan repository atau database.
+
 ```mermaid
-%%{init: {'theme':'base','themeVariables': {'primaryColor':'#111827','primaryTextColor':'#F8FAFC','primaryBorderColor':'#22D3EE','lineColor':'#64748B','secondaryColor':'#312E81','tertiaryColor':'#0F172A','clusterBkg':'#0B1020','clusterBorder':'#334155','edgeLabelBackground':'#111827','fontFamily':'JetBrains Mono, monospace'}}}%%
+%%{init: {'theme':'base','themeVariables': {'primaryColor':'#111827','primaryTextColor':'#F8FAFC','primaryBorderColor':'#22D3EE','lineColor':'#64748B','secondaryColor':'#312E81','tertiaryColor':'#0F172A','clusterBkg':'#09090B','clusterBorder':'#334155','edgeLabelBackground':'#111827','fontFamily':'JetBrains Mono, monospace'}}}%%
 flowchart LR
-    subgraph Experience["Experience Layer"]
-        U(("USER"))
-        UI["Desktop Interface"]
-        UX["Input and Navigation"]
+    U(("KASIR"))
+
+    subgraph L1["01 — PRESENTATION"]
+        direction TB
+        UI["Desktop UI"]
+        EVT["Event Controller"]
+        VIEW["Transaction View"]
+        MSG["Validation Feedback"]
     end
 
-    subgraph Application["Application Layer"]
-        API["Service Controller"]
-        BUS{"Validation Gate"}
-        CORE["Business Logic"]
-        CACHE["Session State"]
+    subgraph L2["02 — APPLICATION"]
+        direction TB
+        UC["Use Case Service"]
+        ROUTE["Operation Router"]
+        VALID{"Validation Gate"}
+        RULE["Business Rules"]
+        STATE["Session State"]
     end
 
-    subgraph Infrastructure["Data Infrastructure"]
+    subgraph L3["03 — DOMAIN"]
+        direction TB
+        PROD["Product Domain"]
+        CART["Cart Domain"]
+        SALE["Sale Domain"]
+        STOCK["Stock Policy"]
+    end
+
+    subgraph L4["04 — DATA ACCESS"]
+        direction TB
+        P_REPO["Product Repository"]
+        T_REPO["Transaction Repository"]
+        TX["Transaction Manager"]
+    end
+
+    subgraph L5["05 — INFRASTRUCTURE"]
+        direction TB
         DB[("MySQL 8")]
         MIG["Schema Migration"]
-        AUDIT["Transaction Log"]
+        LOG["Operation Log"]
+        CFG["Environment Config"]
     end
 
-    U -->|"ACTION"| UI
-    UI --> UX
-    UX -->|"REQUEST"| API
-    API --> BUS
-    BUS -->|"VALID"| CORE
-    BUS -->|"INVALID"| UX
-    CORE <-->|"STATE"| CACHE
-    CORE -->|"COMMIT"| MIG
+    U -->|"Interact"| UI
+    UI --> EVT
+    EVT -->|"Intent"| ROUTE
+    ROUTE --> UC
+    UC --> VALID
+    VALID -->|"Valid"| RULE
+    VALID -->|"Invalid"| MSG
+    MSG --> VIEW
+    RULE --> PROD
+    RULE --> CART
+    RULE --> SALE
+    PROD --> STOCK
+    CART --> STOCK
+    SALE --> STOCK
+    STOCK --> STATE
+    STATE -->|"Read / write"| P_REPO
+    STATE -->|"Commit sale"| T_REPO
+    P_REPO --> TX
+    T_REPO --> TX
+    TX -->|"BEGIN / COMMIT"| DB
+    TX -->|"ROLLBACK"| MSG
     MIG --> DB
-    DB --> AUDIT
-    DB -->|"RESPONSE"| CORE
-    CORE -->|"RESULT"| API
-    API -->|"RENDER"| UI
+    DB --> LOG
+    CFG -.->|"Connection settings"| TX
+    DB -->|"Result set"| TX
+    TX -->|"Domain result"| UC
+    UC -->|"View model"| VIEW
+    VIEW -->|"Render"| UI
 
-    classDef user fill:#020617,stroke:#22D3EE,stroke-width:3px,color:#67E8F9;
-    classDef interface fill:#172554,stroke:#60A5FA,stroke-width:2px,color:#DBEAFE;
-    classDef app fill:#312E81,stroke:#A78BFA,stroke-width:2px,color:#F5F3FF;
+    classDef actor fill:#020617,stroke:#22D3EE,stroke-width:3px,color:#67E8F9;
+    classDef presentation fill:#172554,stroke:#60A5FA,stroke-width:2px,color:#DBEAFE;
+    classDef application fill:#312E81,stroke:#A78BFA,stroke-width:2px,color:#F5F3FF;
     classDef gate fill:#3F3F46,stroke:#F0ABFC,stroke-width:2px,color:#FAE8FF;
+    classDef domain fill:#3B0764,stroke:#C084FC,stroke-width:2px,color:#FAF5FF;
     classDef data fill:#083344,stroke:#22D3EE,stroke-width:2px,color:#CFFAFE;
-    classDef success fill:#14532D,stroke:#4ADE80,stroke-width:2px,color:#DCFCE7;
+    classDef infra fill:#14532D,stroke:#4ADE80,stroke-width:2px,color:#DCFCE7;
 
-    class U user;
-    class UI,UX interface;
-    class API,CACHE app;
-    class BUS gate;
-    class DB,MIG,CORE data;
-    class AUDIT success;
+    class U actor;
+    class UI,EVT,VIEW,MSG presentation;
+    class UC,ROUTE,STATE application;
+    class VALID gate;
+    class RULE,PROD,CART,SALE,STOCK domain;
+    class P_REPO,T_REPO,TX data;
+    class DB,MIG,LOG,CFG infra;
 ```
 
+### Lapisan dan tanggung jawab
+
+| Lapisan | Komponen utama | Tanggung jawab | Ketergantungan |
+|:--|:--|:--|:--|
+| Presentation | Desktop UI, event controller, view model | Menangkap aksi, menampilkan data, dan menyajikan feedback | Application |
+| Application | Use case, operation router, state | Mengorkestrasi alur operasional dan validasi lintas lapisan | Domain, repository |
+| Domain | Product, cart, sale, stock policy | Menentukan aturan bisnis yang tidak boleh dilanggar | Model domain |
+| Data Access | Repository, transaction manager | Menyediakan operasi database dan boundary transaction | MySQL |
+| Infrastructure | Database, migration, configuration, logging | Menyediakan koneksi dan kemampuan operasional | Environment |
+
+### Kontrak data utama
+
+| Komponen | Masukan | Keluaran | Jaminan |
+|:--|:--|:--|:--|
+| `ProductService` | Nama, harga, stok | Produk tersimpan atau error validasi | Harga dan stok tidak bernilai negatif |
+| `CartService` | Produk, kuantitas | Ringkasan cart | Kuantitas positif dan produk tersedia |
+| `TransactionService` | Daftar item | Transaction ID atau error | Satu transaksi atomik |
+| `StockService` | Produk ID, kuantitas | Stok baru atau rejected | Stok tidak menjadi negatif |
+| `ReportService` | Rentang waktu, filter | Dataset laporan | Hasil konsisten dengan database |
+
 <details>
-<summary><b>Siklus transaksi</b></summary>
+<summary><b>Sequence: complete checkout flow</b></summary>
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables': {'actorBkg':'#111827','actorBorder':'#22D3EE','actorTextColor':'#F8FAFC','signalColor':'#94A3B8','signalTextColor':'#E2E8F0','noteBkgColor':'#172554','noteBorderColor':'#60A5FA','noteTextColor':'#DBEAFE','fontFamily':'JetBrains Mono, monospace'}}}%%
 sequenceDiagram
     autonumber
-    actor Kasir
-    participant UI
-    participant Logic as Core Logic
-    participant Validation as Validation Gate
-    participant DB as MySQL
-    participant Audit as Audit Log
+    actor Cashier
+    box rgba(23,37,84,0.25) Presentation
+        participant UI as Desktop UI
+        participant EVT as Event Controller
+    end
+    box rgba(49,46,129,0.25) Application
+        participant UC as Checkout Service
+        participant RULE as Validation Rules
+    end
+    box rgba(59,7,100,0.25) Domain
+        participant CART as Cart Domain
+        participant STOCK as Stock Policy
+    end
+    box rgba(8,51,68,0.25) Persistence
+        participant TX as Transaction Manager
+        participant DB as MySQL
+    end
 
-    Kasir->>UI: Pilih produk dan jumlah
-    UI->>Logic: Submit transaksi
-    Logic->>Validation: Validasi produk dan stok
+    rect rgb(15,23,42)
+        Cashier->>UI: Pilih produk
+        UI->>EVT: Add item
+        EVT->>CART: add(product, quantity)
+        CART->>RULE: Validate item
+        RULE-->>CART: Item valid
+        CART-->>EVT: Updated cart
+        EVT-->>UI: Render subtotal
+    end
 
-    alt Data valid
-        Validation-->>Logic: OK
-        Logic->>DB: BEGIN TRANSACTION
-        DB->>DB: Lock dan kurangi stok
-        DB->>Audit: Catat transaksi
-        DB-->>Logic: COMMIT
-        Logic-->>UI: Ringkasan berhasil
-        UI-->>Kasir: Konfirmasi
-    else Data tidak valid
-        Validation-->>Logic: ValidationError
-        Logic-->>UI: Daftar error
-        UI-->>Kasir: Perbaiki input
+    rect rgb(30,41,59)
+        Cashier->>UI: Submit checkout
+        UI->>EVT: CheckoutRequested
+        EVT->>UC: execute(cart)
+        UC->>RULE: Validate cart
+        RULE->>STOCK: Check availability
+
+        alt Cart valid and stock available
+            STOCK-->>RULE: Available
+            RULE-->>UC: Valid
+            UC->>TX: BEGIN
+            TX->>DB: Insert transaction
+            TX->>DB: Insert transaction details
+            TX->>DB: Update stock atomically
+            DB-->>TX: Commit-ready
+            TX-->>UC: COMMIT
+            UC-->>EVT: TransactionReceipt
+            EVT-->>UI: Success and receipt
+            UI-->>Cashier: Confirmed
+        else Cart invalid or stock unavailable
+            STOCK-->>RULE: Rejected
+            RULE-->>UC: DomainError
+            UC->>TX: ROLLBACK
+            UC-->>EVT: User-safe error
+            EVT-->>UI: Error state
+            UI-->>Cashier: Correction required
+        end
     end
 ```
+</details>
+
+### Batasan arsitektur
+
+| Aturan | Implementasi |
+|:--|:--|
+| Dependency direction | UI → Application → Domain/Repository → Database |
+| Database boundary | Repository atau data service menjadi satu-satunya pengakses SQL |
+| Atomic operation | Seluruh perubahan stok dan transaksi memakai satu transaksi database |
+| Failure behavior | Validasi gagal tidak menyentuh database; exception melakukan rollback |
+| Configuration | Koneksi dan credential tidak boleh disimpan langsung di source code |
+| Observability | Error dan operasi penting dicatat dengan context yang aman |
+| Scalability boundary | Pertimbangan caching tidak boleh menggantikan sumber kebenaran MySQL |
+
+<details>
+<summary><b>State transitions: cart and stock</b></summary>
+
+```mermaid
+stateDiagram-v2
+    [*] --> Empty
+    Empty --> Draft: add first item
+    Draft --> Draft: add or update item
+    Draft --> Validating: submit checkout
+    Validating --> Rejected: invalid quantity or missing stock
+    Rejected --> Draft: correct item
+    Validating --> Processing: validation passed
+    Processing --> Committed: database commit succeeds
+    Processing --> RolledBack: database exception
+    RolledBack --> Draft: retry or correct
+    Committed --> [*]: transaction receipt created
+```
+
+</details>
+
+<details>
+<summary><b>Peristiwa kegagalan dan pemulihan</b></summary>
+
+| Skenario | Respons sistem | Pemulihan |
+|:--|:--|:--|
+| Produk tidak ditemukan | Tolak aksi sebelum commit | Perbarui data atau pilih produk lain |
+| Kuantitas tidak valid | Tampilkan field error | Koreksi kuantitas |
+| Stok kurang | Batalkan checkout | Kurangi jumlah atau tambahkan stok |
+| Database connection failure | Pertahankan state UI dan jangan commit | Periksa koneksi dan retry |
+| Timeout transaksi | Rollback database | Jalankan verifikasi data sebelum retry |
+| Integrity constraint error | Batalkan seluruh transaksi | Periksa relasi data dan schema |
+| Unexpected exception | Log event dan tampilkan pesan aman | Pulihkan aplikasi dan laporkan bug |
 
 </details>
 
 ---
 
 <div align="center">
-
 ## <img src="https://img.shields.io/badge/07_◫_DATA_MODEL-09090B?style=for-the-badge&labelColor=0369A1&color=111827&logo=databricks&logoColor=7DD3FC" height="32">
 
 </div>
 
 <a id="data-model"></a>
 
-<table>
-<tr>
-<td align="center" width="33%" valign="top">
-
-**◈ PRODUK**
-
-<sub>Master catalog</sub>
-
-Katalog barang, harga jual, dan stok tersedia. Setiap perubahan stok harus dilindungi melalui aturan dan transaksi database.
-
-</td>
-<td align="center" width="33%" valign="top">
-
-**◎ TRANSAKSI**
-
-<sub>Sales header</sub>
-
-Satu dokumen penjualan berisi waktu transaksi dan total akhir. Header merepresentasikan satu checkout.
-
-</td>
-<td align="center" width="33%" valign="top">
-
-**▰ DETAIL**
-
-<sub>Sales line items</sub>
-
-Setiap baris mencatat produk, kuantitas, harga pada saat jual, dan subtotal untuk menjaga riwayat penjualan.
-
-</td>
-</tr>
-</table>
-
 ```mermaid
-%%{init: {'theme':'base','themeVariables': {'primaryColor':'#111827','primaryTextColor':'#F8FAFC','primaryBorderColor':'#22D3EE','lineColor':'#64748B','secondaryColor':'#312E81','tertiaryColor':'#0F172A','clusterBkg':'#09090B','clusterBorder':'#334155','fontFamily':'JetBrains Mono, monospace'}}}%%
+%%{init: {'theme':'base','themeVariables': {'primaryColor':'#111827','primaryTextColor':'#F8FAFC','primaryBorderColor':'#22D3EE','lineColor':'#64748B','fontFamily':'JetBrains Mono, monospace'}}}%%
 erDiagram
+    PRODUK ||--o{ DETAIL_TRANSAKSI : "dijual dalam"
+    TRANSAKSI ||--|{ DETAIL_TRANSAKSI : "memiliki"
+
     PRODUK {
-        BIGINT UNSIGNED id PK "surrogate key"
-        VARCHAR nama "NOT NULL"
-        DECIMAL harga "UNSIGNED"
-        INT stok "UNSIGNED"
-        TIMESTAMP created_at "default now"
-        TIMESTAMP updated_at "auto update"
+        bigint id PK
+        varchar nama
+        decimal harga
+        int stok
+        timestamp created_at
+        timestamp updated_at
     }
 
     TRANSAKSI {
-        BIGINT UNSIGNED id PK "surrogate key"
-        DECIMAL total "UNSIGNED"
-        TIMESTAMP created_at "default now"
+        bigint id PK
+        decimal total
+        timestamp created_at
     }
 
     DETAIL_TRANSAKSI {
-        BIGINT UNSIGNED id PK "surrogate key"
-        BIGINT UNSIGNED transaksi_id FK "required"
-        BIGINT UNSIGNED produk_id FK "required"
-        INT kuantitas "UNSIGNED"
-        DECIMAL harga "snapshotted"
-        DECIMAL subtotal "computed"
+        bigint id PK
+        bigint transaksi_id FK
+        bigint produk_id FK
+        int kuantitas
+        decimal harga
+        decimal subtotal
     }
-
-    PRODUK ||--o{ DETAIL_TRANSAKSI : "referenced by"
-    TRANSAKSI ||--|{ DETAIL_TRANSAKSI : "contains"
 ```
 
-### Glossary entitas
+<div align="center">
 
-| Entitas | Peran | Menyimpan | Tidak menyimpan |
-|:--|:--|:--|:--|
-| `produk` | Master data barang | Identitas, nama, harga aktif, stok saat ini | Riwayat perubahan harga |
-| `transaksi` | Header checkout | Identitas transaksi, total final, waktu transaksi | Daftar produk |
-| `detail_transaksi` | Garis item penjualan | Produk, kuantitas, harga snapshot, subtotal | Stok hasil aktualisasi |
+| `PRODUK` | `TRANSAKSI` | `DETAIL_TRANSAKSI` |
+|:---:|:---:|:---:|
+| Master katalog | Header penjualan | Item transaksi |
+| Menyimpan stok | Menyimpan total | Menyimpan harga dan kuantitas |
+| Sumber referensi | Induk dokumen | Relasi detail |
 
-### Kardinalitas dan arah relasi
-
-```mermaid
-flowchart LR
-    P[("PRODUK<br/>1..N produk")]
-    T[("TRANSAKSI<br/>1..N transaksi")]
-    D[("DETAIL_TRANSAKSI<br/>1..N baris")]
-
-    T -->|"1 header"| D
-    P -->|"1 produk dapat muncul"| D
-    D -->|"N baris mengacu ke"| T
-    D -->|"N baris mengacu ke"| P
-
-    classDef header fill:#083344,stroke:#22D3EE,stroke-width:2px,color:#CFFAFE;
-    classDef master fill:#312E81,stroke:#A78BFA,stroke-width:2px,color:#F5F3FF;
-    classDef detail fill:#14532D,stroke:#4ADE80,stroke-width:2px,color:#DCFCE7;
-
-    class T header;
-    class P master;
-    class D detail;
-```
-
-| Relasi | Kardinalitas | Arti bisnis |
-|:--|:--|:--|
-| `transaksi` → `detail_transaksi` | 1:N | Satu checkout memiliki satu atau lebih baris |
-| `produk` → `detail_transaksi` | 1:N | Satu produk dapat digunakan pada banyak transaksi |
-| `detail_transaksi` → `produk` | N:1 | Setiap baris memiliki satu referensi produk |
-| `detail_transaksi` → `transaksi` | N:1 | Setiap baris wajib memiliki satu header transaksi |
+</div>
 
 ### Aturan integritas
 
-| Entitas / kolom | Constraint | Dampak |
+| Entitas | Aturan | Tujuan |
 |:--|:--|:--|
-| `produk.id` | `PRIMARY KEY`, `AUTO_INCREMENT` | Identitas unik produk |
-| `produk.nama` | `NOT NULL`, panjang 100 | Nama produk selalu tersedia |
-| `produk.harga` | `UNSIGNED`, `NOT NULL` | Tidak menerima harga negatif |
-| `produk.stok` | `UNSIGNED`, `NOT NULL`, default 0 | Tidak menerima stok negatif |
-| `transaksi.id` | `PRIMARY KEY`, `AUTO_INCREMENT` | Identitas unik transaksi |
-| `transaksi.total` | `UNSIGNED`, `NOT NULL` | Total tidak negatif |
-| `detail_transaksi.transaksi_id` | `NOT NULL`, foreign key | Baris tidak boleh terlepas dari header |
-| `detail_transaksi.produk_id` | `NOT NULL`, foreign key | Baris harus merujuk produk valid |
-| `detail_transaksi.kuantitas` | `UNSIGNED`, `NOT NULL` | Kuantitas harus bernilai positif |
-| `detail_transaksi.harga` | Snapshot pada saat checkout | Harga produk dapat berubah tanpa mengubah riwayat |
-| `detail_transaksi.subtotal` | `harga × kuantitas` | Harus konsisten dengan dua nilai lain |
-
-### Siklus data
-
-```mermaid
-stateDiagram-v2
-    [*] --> DRAFT
-    DRAFT --> PRODUK_VALID: select product
-    PRODUK_VALID --> KUANTITAS_VALID: enter quantity
-    KUANTITAS_VALID --> STOK_CEK: validate stock
-    STOK_CEK --> DRAFT: stock insufficient
-    STOK_CEK --> TRANSAKSI_PENDING: stock sufficient
-    TRANSAKSI_PENDING --> COMMITTED: commit transaction
-    TRANSAKSI_PENDING --> ROLLED_BACK: database exception
-    ROLLED_BACK --> DRAFT: retry after correction
-    COMMITTED --> [*]: receipt created
-```
-
-| Tahap | Operasi database | Jaminan |
-|:--|:--|:--|
-| Draft | Tidak ada perubahan permanen | User dapat mengubah cart |
-| Validasi | Membaca produk dan stok | Harga dan stok dibaca konsisten |
-| Pending | Memulai transaksi database | Semua perubahan dibatasi satu unit kerja |
-| Committed | Menyimpan header, detail, dan stok baru | Seluruh perubahan berhasil atau tidak sama sekali |
-| Rolled back | Membatalkan header, detail, dan stok | Database kembali ke keadaan sebelum transaksi |
+| `produk.nama` | Wajib diisi dan maksimal 100 karakter | Mencegah data produk kosong |
+| `produk.harga` | Nilai desimal tanpa negatif | Menjaga konsistensi harga |
+| `produk.stok` | Bilangan bulat tanpa negatif | Mencegah stok tidak valid |
+| `detail_transaksi.kuantitas` | Minimal 1 | Menghindari item kosong |
+| `detail_transaksi.harga` | Harga saat transaksi | Menjaga riwayat ketika harga berubah |
+| `detail_transaksi.subtotal` | `harga × kuantitas` | Menjaga ketepatan total |
+| Foreign key | Mengacu pada data induk valid | Mempertahankan integritas relasi |
 
 ### Indeks yang disarankan
 
@@ -530,103 +631,6 @@ CREATE INDEX idx_produk_created_at ON produk(created_at);
 CREATE INDEX idx_transaksi_created_at ON transaksi(created_at);
 CREATE INDEX idx_detail_transaksi ON detail_transaksi(transaksi_id);
 CREATE INDEX idx_detail_produk ON detail_transaksi(produk_id);
-```
-
-| Indeks | Penggunaan utama | Keterangan |
-|:--|:--|:--|
-| `idx_produk_nama` | Pencarian produk | Mempercepat pencarian nama atau filter |
-| `idx_produk_created_at` | Pengurutan katalog | Membantu laporan produk terbaru |
-| `idx_transaksi_created_at` | Riwayat dan laporan transaksi | Membantu filter rentang waktu |
-| `idx_detail_transaksi` | Detail per transaksi | Menyediakan lookup cepat header → baris |
-| `idx_detail_produk` | Penjualan per produk | Menyediakan agregasi dan analitik |
-
-### Struktur SQL operasional
-
-<details>
-<summary><b>Membaca satu transaksi beserta barisnya</b></summary>
-
-```sql
-SELECT
-    t.id AS transaksi_id,
-    t.created_at,
-    t.total AS total_disimpan,
-    p.nama AS nama_produk,
-    dt.kuantitas,
-    dt.harga AS harga_saat_transaksi,
-    dt.subtotal
-FROM transaksi t
-JOIN detail_transaksi dt
-    ON dt.transaksi_id = t.id
-JOIN produk p
-    ON p.id = dt.produk_id
-WHERE t.id = :transaksi_id
-ORDER BY dt.id;
-```
-
-</details>
-
-<details>
-<summary><b>Mengidentifikasi transaksi yang tidak konsisten</b></summary>
-
-```sql
-SELECT
-    t.id,
-    t.total AS total_header,
-    COALESCE(SUM(dt.subtotal), 0) AS total_detail,
-    t.total - COALESCE(SUM(dt.subtotal), 0) AS selisih
-FROM transaksi t
-LEFT JOIN detail_transaksi dt
-    ON dt.transaksi_id = t.id
-GROUP BY t.id, t.total
-HAVING ABS(t.total - COALESCE(SUM(dt.subtotal), 0)) > 0.01;
-```
-
-</details>
-
-<details>
-<summary><b>Memeriksa stok dan penjualan periode tertentu</b></summary>
-
-```sql
-SELECT
-    p.id,
-    p.nama,
-    p.stok AS stok_saat_ini,
-    COALESCE(SUM(dt.kuantitas), 0) AS unit_terjual,
-    COALESCE(SUM(dt.subtotal), 0) AS pendapatan
-FROM produk p
-LEFT JOIN detail_transaksi dt
-    ON dt.produk_id = p.id
-LEFT JOIN transaksi t
-    ON t.id = dt.transaksi_id
-    AND t.created_at >= :periode_mulai
-    AND t.created_at < :periode_selesai
-GROUP BY p.id, p.nama, p.stok
-ORDER BY pendapatan DESC, p.nama ASC;
-```
-
-</details>
-
-### Strategi migrasi schema
-
-| Perubahan | Strategi | Verifikasi |
-|:--|:--|:--|
-| Menambah kolom nullable | Tambah, isi default, lalu batasi | Jalankan pembacaan katalog dan detail |
-| Menambah kolom wajib | Tambah nullable, backfill, ubah NOT NULL | Pastikan tidak ada baris kosong |
-| Mengubah tipe harga | Migrasi decimal bertahap | Bandingkan total sebelum dan sesudah |
-| Menambah foreign key | Bersihkan orphan terlebih dahulu | Jalankan constraint validation |
-| Mengubah nama kolom | Tambah alias, deploy kode, lalu hapus lama | Pastikan semua query dan aplikasi kompatibel |
-
-### Quality gate untuk data
-
-```text
-[ ] Setiap detail menunjuk transaksi dan produk yang valid
-[ ] Tidak ada kuantitas bernilai nol atau negatif
-[ ] Tidak ada stok bernilai negatif
-[ ] Tidak ada subtotal yang berbeda dari harga × kuantitas
-[ ] Total transaksi sama dengan jumlah subtotal detail
-[ ] Harga detail tidak berubah saat harga produk berubah
-[ ] Query riwayat menggunakan rentang timestamp yang konsisten
-[ ] Backup dan restore menguji foreign key serta data decimal
 ```
 
 ---
