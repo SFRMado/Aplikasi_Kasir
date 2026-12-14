@@ -88,33 +88,51 @@ Setiap proses dibangun dengan alur terukur: **input → validasi → pemrosesan 
 
 </div>
 
-<table>
+<table cellpadding="10">
 <tr>
 <td align="center" width="33%">
-[![Highlights](https://img.shields.io/badge/01_—_HIGHLIGHTS-111827?style=flat-square&logo=sparkles&logoColor=C4B5FD)](#system-highlights)<br/>
-Keunggulan utama
+
+[![Highlights](https://img.shields.io/badge/01_—_HIGHLIGHTS-111827?style=for-the-badge&logo=sparkles&logoColor=C4B5FD&labelColor=312E81)](#system-highlights)
+
+<sub>Keunggulan utama</sub>
+
 </td>
 <td align="center" width="33%">
-[![Features](https://img.shields.io/badge/02_—_FEATURES-111827?style=flat-square&logo=lightning&logoColor=67E8F9)](#feature-matrix)<br/>
-Kemampuan sistem
+
+[![Features](https://img.shields.io/badge/02_—_FEATURES-111827?style=for-the-badge&logo=lightning&logoColor=67E8F9&labelColor=312E81)](#feature-matrix)
+
+<sub>Kemampuan sistem</sub>
+
 </td>
 <td align="center" width="33%">
-[![Architecture](https://img.shields.io/badge/03_—_ARCHITECTURE-111827?style=flat-square&logo=databricks&logoColor=93C5FD)](#system-architecture)<br/>
-Alur dan struktur
+
+[![Architecture](https://img.shields.io/badge/03_—_ARCHITECTURE-111827?style=for-the-badge&logo=databricks&logoColor=93C5FD&labelColor=312E81)](#system-architecture)
+
+<sub>Alur dan struktur</sub>
+
 </td>
 </tr>
 <tr>
 <td align="center">
-[![Setup](https://img.shields.io/badge/04_—_SETUP-111827?style=flat-square&logo=rocket&logoColor=F0ABFC)](#quick-start)<br/>
-Instalasi cepat
+
+[![Setup](https://img.shields.io/badge/04_—_SETUP-111827?style=for-the-badge&logo=rocket&logoColor=F0ABFC&labelColor=312E81)](#quick-start)
+
+<sub>Instalasi cepat</sub>
+
 </td>
 <td align="center">
-[![Testing](https://img.shields.io/badge/05_—_TESTING-111827?style=flat-square&logo=checkmarx&logoColor=86EFAC)](#quality-and-testing)<br/>
-Validasi sistem
+
+[![Testing](https://img.shields.io/badge/05_—_TESTING-111827?style=for-the-badge&logo=checkmarx&logoColor=86EFAC&labelColor=312E81)](#quality-and-testing)
+
+<sub>Validasi sistem</sub>
+
 </td>
 <td align="center">
-[![Operations](https://img.shields.io/badge/06_—_OPERATIONS-111827?style=flat-square&logo=proxmox&logoColor=FDBA74)](#diagnostics)<br/>
-Operasi dan pemulihan
+
+[![Operations](https://img.shields.io/badge/06_—_OPERATIONS-111827?style=for-the-badge&logo=proxmox&logoColor=FDBA74&labelColor=312E81)](#diagnostics)
+
+<sub>Operasi dan pemulihan</sub>
+
 </td>
 </tr>
 </table>
