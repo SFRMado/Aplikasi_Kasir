@@ -286,99 +286,289 @@ MySQL menyimpan katalog dan transaksi dengan transaksi atomic, relasi, constrain
 
 <a id="system-architecture"></a>
 
+<table>
+<tr>
+<td width="25%" align="center" valign="top">
+
+**◉ INTERFACE**
+
+<sub>Presentation plane</sub>
+
+`Desktop UI`  
+`Event handling`  
+`State feedback`
+
+</td>
+<td width="25%" align="center" valign="top">
+
+**⬡ APPLICATION**
+
+<sub>Decision plane</sub>
+
+`Use cases`  
+`Validation`  
+`Business rules`
+
+</td>
+<td width="25%" align="center" valign="top">
+
+**◆ DATA ACCESS**
+
+<sub>Persistence plane</sub>
+
+`Repositories`  
+`Transactions`  
+`Schema contracts`
+
+</td>
+<td width="25%" align="center" valign="top">
+
+**◇ INFRASTRUCTURE**
+
+<sub>Runtime plane</sub>
+
+`MySQL`  
+`Configuration`  
+`Logging`
+
+</td>
+</tr>
+</table>
+
+> **Prinsip desain:** UI tidak boleh mengakses database secara langsung. Setiap aksi pengguna melewati lapisan aplikasi untuk validasi dan pemrosesan sebelum berkomunikasi dengan repository atau database.
+
 ```mermaid
-%%{init: {'theme':'base','themeVariables': {'primaryColor':'#111827','primaryTextColor':'#F8FAFC','primaryBorderColor':'#22D3EE','lineColor':'#64748B','secondaryColor':'#312E81','tertiaryColor':'#0F172A','clusterBkg':'#0B1020','clusterBorder':'#334155','edgeLabelBackground':'#111827','fontFamily':'JetBrains Mono, monospace'}}}%%
+%%{init: {'theme':'base','themeVariables': {'primaryColor':'#111827','primaryTextColor':'#F8FAFC','primaryBorderColor':'#22D3EE','lineColor':'#64748B','secondaryColor':'#312E81','tertiaryColor':'#0F172A','clusterBkg':'#09090B','clusterBorder':'#334155','edgeLabelBackground':'#111827','fontFamily':'JetBrains Mono, monospace'}}}%%
 flowchart LR
-    subgraph Experience["Experience Layer"]
-        U(("USER"))
-        UI["Desktop Interface"]
-        UX["Input and Navigation"]
+    U(("KASIR"))
+
+    subgraph L1["01 — PRESENTATION"]
+        direction TB
+        UI["Desktop UI"]
+        EVT["Event Controller"]
+        VIEW["Transaction View"]
+        MSG["Validation Feedback"]
     end
 
-    subgraph Application["Application Layer"]
-        API["Service Controller"]
-        BUS{"Validation Gate"}
-        CORE["Business Logic"]
-        CACHE["Session State"]
+    subgraph L2["02 — APPLICATION"]
+        direction TB
+        UC["Use Case Service"]
+        ROUTE["Operation Router"]
+        VALID{"Validation Gate"}
+        RULE["Business Rules"]
+        STATE["Session State"]
     end
 
-    subgraph Infrastructure["Data Infrastructure"]
+    subgraph L3["03 — DOMAIN"]
+        direction TB
+        PROD["Product Domain"]
+        CART["Cart Domain"]
+        SALE["Sale Domain"]
+        STOCK["Stock Policy"]
+    end
+
+    subgraph L4["04 — DATA ACCESS"]
+        direction TB
+        P_REPO["Product Repository"]
+        T_REPO["Transaction Repository"]
+        TX["Transaction Manager"]
+    end
+
+    subgraph L5["05 — INFRASTRUCTURE"]
+        direction TB
         DB[("MySQL 8")]
         MIG["Schema Migration"]
-        AUDIT["Transaction Log"]
+        LOG["Operation Log"]
+        CFG["Environment Config"]
     end
 
-    U -->|"ACTION"| UI
-    UI --> UX
-    UX -->|"REQUEST"| API
-    API --> BUS
-    BUS -->|"VALID"| CORE
-    BUS -->|"INVALID"| UX
-    CORE <-->|"STATE"| CACHE
-    CORE -->|"COMMIT"| MIG
+    U -->|"Interact"| UI
+    UI --> EVT
+    EVT -->|"Intent"| ROUTE
+    ROUTE --> UC
+    UC --> VALID
+    VALID -->|"Valid"| RULE
+    VALID -->|"Invalid"| MSG
+    MSG --> VIEW
+    RULE --> PROD
+    RULE --> CART
+    RULE --> SALE
+    PROD --> STOCK
+    CART --> STOCK
+    SALE --> STOCK
+    STOCK --> STATE
+    STATE -->|"Read / write"| P_REPO
+    STATE -->|"Commit sale"| T_REPO
+    P_REPO --> TX
+    T_REPO --> TX
+    TX -->|"BEGIN / COMMIT"| DB
+    TX -->|"ROLLBACK"| MSG
     MIG --> DB
-    DB --> AUDIT
-    DB -->|"RESPONSE"| CORE
-    CORE -->|"RESULT"| API
-    API -->|"RENDER"| UI
+    DB --> LOG
+    CFG -.->|"Connection settings"| TX
+    DB -->|"Result set"| TX
+    TX -->|"Domain result"| UC
+    UC -->|"View model"| VIEW
+    VIEW -->|"Render"| UI
 
-    classDef user fill:#020617,stroke:#22D3EE,stroke-width:3px,color:#67E8F9;
-    classDef interface fill:#172554,stroke:#60A5FA,stroke-width:2px,color:#DBEAFE;
-    classDef app fill:#312E81,stroke:#A78BFA,stroke-width:2px,color:#F5F3FF;
+    classDef actor fill:#020617,stroke:#22D3EE,stroke-width:3px,color:#67E8F9;
+    classDef presentation fill:#172554,stroke:#60A5FA,stroke-width:2px,color:#DBEAFE;
+    classDef application fill:#312E81,stroke:#A78BFA,stroke-width:2px,color:#F5F3FF;
     classDef gate fill:#3F3F46,stroke:#F0ABFC,stroke-width:2px,color:#FAE8FF;
+    classDef domain fill:#3B0764,stroke:#C084FC,stroke-width:2px,color:#FAF5FF;
     classDef data fill:#083344,stroke:#22D3EE,stroke-width:2px,color:#CFFAFE;
-    classDef success fill:#14532D,stroke:#4ADE80,stroke-width:2px,color:#DCFCE7;
+    classDef infra fill:#14532D,stroke:#4ADE80,stroke-width:2px,color:#DCFCE7;
 
-    class U user;
-    class UI,UX interface;
-    class API,CACHE app;
-    class BUS gate;
-    class DB,MIG,CORE data;
-    class AUDIT success;
+    class U actor;
+    class UI,EVT,VIEW,MSG presentation;
+    class UC,ROUTE,STATE application;
+    class VALID gate;
+    class RULE,PROD,CART,SALE,STOCK domain;
+    class P_REPO,T_REPO,TX data;
+    class DB,MIG,LOG,CFG infra;
 ```
 
+### Lapisan dan tanggung jawab
+
+| Lapisan | Komponen utama | Tanggung jawab | Ketergantungan |
+|:--|:--|:--|:--|
+| Presentation | Desktop UI, event controller, view model | Menangkap aksi, menampilkan data, dan menyajikan feedback | Application |
+| Application | Use case, operation router, state | Mengorkestrasi alur operasional dan validasi lintas lapisan | Domain, repository |
+| Domain | Product, cart, sale, stock policy | Menentukan aturan bisnis yang tidak boleh dilanggar | Model domain |
+| Data Access | Repository, transaction manager | Menyediakan operasi database dan boundary transaction | MySQL |
+| Infrastructure | Database, migration, configuration, logging | Menyediakan koneksi dan kemampuan operasional | Environment |
+
+### Kontrak data utama
+
+| Komponen | Masukan | Keluaran | Jaminan |
+|:--|:--|:--|:--|
+| `ProductService` | Nama, harga, stok | Produk tersimpan atau error validasi | Harga dan stok tidak bernilai negatif |
+| `CartService` | Produk, kuantitas | Ringkasan cart | Kuantitas positif dan produk tersedia |
+| `TransactionService` | Daftar item | Transaction ID atau error | Satu transaksi atomik |
+| `StockService` | Produk ID, kuantitas | Stok baru atau rejected | Stok tidak menjadi negatif |
+| `ReportService` | Rentang waktu, filter | Dataset laporan | Hasil konsisten dengan database |
+
 <details>
-<summary><b>Siklus transaksi</b></summary>
+<summary><b>Sequence: complete checkout flow</b></summary>
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables': {'actorBkg':'#111827','actorBorder':'#22D3EE','actorTextColor':'#F8FAFC','signalColor':'#94A3B8','signalTextColor':'#E2E8F0','noteBkgColor':'#172554','noteBorderColor':'#60A5FA','noteTextColor':'#DBEAFE','fontFamily':'JetBrains Mono, monospace'}}}%%
 sequenceDiagram
     autonumber
-    actor Kasir
-    participant UI
-    participant Logic as Core Logic
-    participant Validation as Validation Gate
-    participant DB as MySQL
-    participant Audit as Audit Log
+    actor Cashier
+    box rgba(23,37,84,0.25) Presentation
+        participant UI as Desktop UI
+        participant EVT as Event Controller
+    end
+    box rgba(49,46,129,0.25) Application
+        participant UC as Checkout Service
+        participant RULE as Validation Rules
+    end
+    box rgba(59,7,100,0.25) Domain
+        participant CART as Cart Domain
+        participant STOCK as Stock Policy
+    end
+    box rgba(8,51,68,0.25) Persistence
+        participant TX as Transaction Manager
+        participant DB as MySQL
+    end
 
-    Kasir->>UI: Pilih produk dan jumlah
-    UI->>Logic: Submit transaksi
-    Logic->>Validation: Validasi produk dan stok
+    rect rgb(15,23,42)
+        Cashier->>UI: Pilih produk
+        UI->>EVT: Add item
+        EVT->>CART: add(product, quantity)
+        CART->>RULE: Validate item
+        RULE-->>CART: Item valid
+        CART-->>EVT: Updated cart
+        EVT-->>UI: Render subtotal
+    end
 
-    alt Data valid
-        Validation-->>Logic: OK
-        Logic->>DB: BEGIN TRANSACTION
-        DB->>DB: Lock dan kurangi stok
-        DB->>Audit: Catat transaksi
-        DB-->>Logic: COMMIT
-        Logic-->>UI: Ringkasan berhasil
-        UI-->>Kasir: Konfirmasi
-    else Data tidak valid
-        Validation-->>Logic: ValidationError
-        Logic-->>UI: Daftar error
-        UI-->>Kasir: Perbaiki input
+    rect rgb(30,41,59)
+        Cashier->>UI: Submit checkout
+        UI->>EVT: CheckoutRequested
+        EVT->>UC: execute(cart)
+        UC->>RULE: Validate cart
+        RULE->>STOCK: Check availability
+
+        alt Cart valid and stock available
+            STOCK-->>RULE: Available
+            RULE-->>UC: Valid
+            UC->>TX: BEGIN
+            TX->>DB: Insert transaction
+            TX->>DB: Insert transaction details
+            TX->>DB: Update stock atomically
+            DB-->>TX: Commit-ready
+            TX-->>UC: COMMIT
+            UC-->>EVT: TransactionReceipt
+            EVT-->>UI: Success and receipt
+            UI-->>Cashier: Confirmed
+        else Cart invalid or stock unavailable
+            STOCK-->>RULE: Rejected
+            RULE-->>UC: DomainError
+            UC->>TX: ROLLBACK
+            UC-->>EVT: User-safe error
+            EVT-->>UI: Error state
+            UI-->>Cashier: Correction required
+        end
     end
 ```
+</details>
+
+### Batasan arsitektur
+
+| Aturan | Implementasi |
+|:--|:--|
+| Dependency direction | UI → Application → Domain/Repository → Database |
+| Database boundary | Repository atau data service menjadi satu-satunya pengakses SQL |
+| Atomic operation | Seluruh perubahan stok dan transaksi memakai satu transaksi database |
+| Failure behavior | Validasi gagal tidak menyentuh database; exception melakukan rollback |
+| Configuration | Koneksi dan credential tidak boleh disimpan langsung di source code |
+| Observability | Error dan operasi penting dicatat dengan context yang aman |
+| Scalability boundary | Pertimbangan caching tidak boleh menggantikan sumber kebenaran MySQL |
+
+<details>
+<summary><b>State transitions: cart and stock</b></summary>
+
+```mermaid
+stateDiagram-v2
+    [*] --> Empty
+    Empty --> Draft: add first item
+    Draft --> Draft: add or update item
+    Draft --> Validating: submit checkout
+    Validating --> Rejected: invalid quantity or missing stock
+    Rejected --> Draft: correct item
+    Validating --> Processing: validation passed
+    Processing --> Committed: database commit succeeds
+    Processing --> RolledBack: database exception
+    RolledBack --> Draft: retry or correct
+    Committed --> [*]: transaction receipt created
+```
+
+</details>
+
+<details>
+<summary><b>Peristiwa kegagalan dan pemulihan</b></summary>
+
+| Skenario | Respons sistem | Pemulihan |
+|:--|:--|:--|
+| Produk tidak ditemukan | Tolak aksi sebelum commit | Perbarui data atau pilih produk lain |
+| Kuantitas tidak valid | Tampilkan field error | Koreksi kuantitas |
+| Stok kurang | Batalkan checkout | Kurangi jumlah atau tambahkan stok |
+| Database connection failure | Pertahankan state UI dan jangan commit | Periksa koneksi dan retry |
+| Timeout transaksi | Rollback database | Jalankan verifikasi data sebelum retry |
+| Integrity constraint error | Batalkan seluruh transaksi | Periksa relasi data dan schema |
+| Unexpected exception | Log event dan tampilkan pesan aman | Pulihkan aplikasi dan laporkan bug |
 
 </details>
 
 ---
 
 <div align="center">
-
 ## <img src="https://img.shields.io/badge/07_◫_DATA_MODEL-09090B?style=for-the-badge&labelColor=0369A1&color=111827&logo=databricks&logoColor=7DD3FC" height="32">
 
 </div>
+
+<a id="data-model"></a>
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables': {'primaryColor':'#111827','primaryTextColor':'#F8FAFC','primaryBorderColor':'#22D3EE','lineColor':'#64748B','fontFamily':'JetBrains Mono, monospace'}}}%%
