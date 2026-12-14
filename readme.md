@@ -1,9 +1,6 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=waving&height=260&text=Aplikasi%20Kasir&fontSize=58&fontAlignY=38&color=0:102A56,50:155E9A,100:087E9A&fontColor=FFFFFF&stroke=C9D1D9&strokeWidth=1.5&animation=twinkling&v=20261214-1145">
-  <img src="https://capsule-render.vercel.app/api?type=waving&height=260&text=Aplikasi%20Kasir&fontSize=58&fontAlignY=38&color=0:102A56,50:155E9A,100:087E9A&fontColor=FFFFFF&stroke=C9D1D9&strokeWidth=1.5&animation=twinkling&v=20261214-1145" alt="Aplikasi Kasir">
-</picture>
+<img src="https://capsule-render.vercel.app/api?type=waving&height=260&text=Aplikasi%20Kasir&fontSize=58&fontAlignY=38&color=0:F8FAFC,50:D1D5DB,100:9CA3AF&fontColor=111827&stroke=4B5563&strokeWidth=1.5&animation=fadeIn&v=20261214-1149" alt="Aplikasi Kasir banner">
 
 # <img src="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&weight=700&size=24&duration=2500&pause=900&color=22D3EE&center=true&vCenter=true&width=700&lines=Modern+Cashier+System;Fast.+Reliable.+Modular.;Built+for+Efficient+Transactions" alt="Typing title">
 
@@ -1291,15 +1288,15 @@ git push origin feature/nama-fitur
 
 <a id="license-status"></a>
 
-Lisensi belum ditentukan. Repository ini belum memiliki izin distribusi atau penggunaan umum yang jelas.
+<div align="center">
 
-Sebelum menerapkan lisensi:
+![No license](https://img.shields.io/badge/LICENSE-NOT_PROVIDED-B91C1C?style=for-the-badge&logo=github&logoColor=white)
 
-1. Tentukan pemilik hak cipta atau organisasi
-2. Pilih lisensi yang sesuai dengan tujuan proyek
-3. Tambahkan file `LICENSE` dengan teks lengkap
-4. Tambahkan referensi lisensi pada repository dan package metadata
-5. Minta peninjauan pemilik proyek jika repository digunakan lintas organisasi
+**This project currently has no license.**
+
+No license file is provided, and no permission to reuse, modify, or distribute this project is granted. All rights remain with the copyright holder under applicable law.
+
+</div>
 
 ---
 
@@ -1311,9 +1308,8 @@ Sebelum menerapkan lisensi:
 
 <br/><br/>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=waving&height=150&section=footer&color=0:09090B,50:312E81,100:0891B2">
-  <img src="https://capsule-render.vercel.app/api?type=waving&height=150&section=footer&color=0:09090B,50:312E81,100:0891B2" alt="Footer">
-</picture>
+<img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&weight=700&size=22&duration=1400&pause=650&color=D72638&center=true&vCenter=true&width=520&height=52&cursor=%E2%96%8B&cursorColor=111827&lines=CREATED+BY+%3A+SFRMado;AUTHOR+%3A+SFRMado;BUILT+BY+SFRMado" alt="Animated creator credit: SFRMado">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&height=180&section=footer&text=Living%20in%20the%20Darkness%2C%20Shallow%2C%20Empty%2C%20and%20Broken%20World&fontFamily=Creepster&fontSize=24&fontAlignY=55&color=0:180000,50:660000,100:2A0000&fontColor=7F1D1D&stroke=030712&strokeWidth=1.5&animation=twinkling&v=20261214-1205" alt="Living in the Darkness, Shallow, Empty, and Broken World">
 
 </div>
