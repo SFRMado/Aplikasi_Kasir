@@ -44,6 +44,8 @@
 
 </div>
 
+<a id="overview"></a>
+
 <table>
 <tr>
 <td width="18%" align="center">
@@ -145,6 +147,8 @@ Setiap proses dibangun dengan alur terukur: **input → validasi → pemrosesan 
 
 </div>
 
+<a id="system-highlights"></a>
+
 <table>
 <tr>
 <td width="33%" valign="top" align="center">
@@ -196,6 +200,8 @@ MySQL menyimpan katalog dan transaksi dengan transaksi atomic, relasi, constrain
 ## <img src="https://img.shields.io/badge/04-09090B?style=for-the-badge&labelColor=7C3AED&color=111827" height="32"> &nbsp;FEATURE MATRIX
 
 </div>
+
+<a id="feature-matrix"></a>
 
 ### Transaksi
 
@@ -277,6 +283,8 @@ MySQL menyimpan katalog dan transaksi dengan transaksi atomic, relasi, constrain
 ## <img src="https://img.shields.io/badge/06-09090B?style=for-the-badge&labelColor=0891B2&color=111827" height="32"> &nbsp;SYSTEM ARCHITECTURE
 
 </div>
+
+<a id="system-architecture"></a>
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables': {'primaryColor':'#111827','primaryTextColor':'#F8FAFC','primaryBorderColor':'#22D3EE','lineColor':'#64748B','secondaryColor':'#312E81','tertiaryColor':'#0F172A','clusterBkg':'#0B1020','clusterBorder':'#334155','edgeLabelBackground':'#111827','fontFamily':'JetBrains Mono, monospace'}}}%%
@@ -443,6 +451,8 @@ CREATE INDEX idx_detail_produk ON detail_transaksi(produk_id);
 
 </div>
 
+<a id="quick-start"></a>
+
 ### 1. Prasyarat
 
 | Persyaratan | Versi minimum |
@@ -598,6 +608,8 @@ Checklist keberhasilan:
 ## <img src="https://img.shields.io/badge/09-09090B?style=for-the-badge&labelColor=BE185D&color=111827" height="32"> &nbsp;OPERATION GUIDE
 
 </div>
+
+<a id="operation-guide"></a>
 
 <table>
 <tr>
@@ -783,6 +795,8 @@ Blok ini menggunakan satu transaksi database: setiap perubahan stok dan detail p
 
 </div>
 
+<a id="quality-and-testing"></a>
+
 ### Piramida pengujian
 
 | Jenis | Lingkup | Prioritas |
@@ -840,6 +854,8 @@ python -m pytest tests/ -x
 ## <img src="https://img.shields.io/badge/12-09090B?style=for-the-badge&labelColor=B45309&color=111827" height="32"> &nbsp;DIAGNOSTICS
 
 </div>
+
+<a id="diagnostics"></a>
 
 <details>
 <summary><strong>Access denied for user</strong></summary>
@@ -1082,6 +1098,8 @@ git push origin feature/nama-fitur
 ## <img src="https://img.shields.io/badge/17-09090B?style=for-the-badge&labelColor=334155&color=111827" height="32"> &nbsp;LICENSE STATUS
 
 </div>
+
+<a id="license-status"></a>
 
 Lisensi belum ditentukan. Repository ini belum memiliki izin distribusi atau penggunaan umum yang jelas.
 
