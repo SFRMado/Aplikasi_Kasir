@@ -11,11 +11,11 @@
 
 <br/>
 
-[![Overview](https://img.shields.io/badge/◉_OVERVIEW-09090B?style=flat-square&logo=databricks&logoColor=67E8F9&labelColor=111827)](#-overview)
-[![Features](https://img.shields.io/badge/⌁_FEATURES-09090B?style=flat-square&logo=sparkles&logoColor=C4B5FD&labelColor=111827)](#-fitur)
-[![Setup](https://img.shields.io/badge/⬡_QUICK_SETUP-09090B?style=flat-square&logo=rocket&logoColor=F0ABFC&labelColor=111827)](#-memulai)
-[![Usage](https://img.shields.io/badge/▰_USER_GUIDE-09090B?style=flat-square&logo=gitbook&logoColor=93C5FD&labelColor=111827)](#-penggunaan)
-[![License](https://img.shields.io/badge/◆_LEGAL-09090B?style=flat-square&logo=bookstack&logoColor=86EFAC&labelColor=111827)](#-lisensi)
+[![Overview](https://img.shields.io/badge/◉_OVERVIEW-09090B?style=flat-square&logo=databricks&logoColor=67E8F9&labelColor=111827)](#overview)
+[![Features](https://img.shields.io/badge/⌁_FEATURES-09090B?style=flat-square&logo=sparkles&logoColor=C4B5FD&labelColor=111827)](#feature-matrix)
+[![Setup](https://img.shields.io/badge/⬡_QUICK_SETUP-09090B?style=flat-square&logo=rocket&logoColor=F0ABFC&labelColor=111827)](#quick-start)
+[![Usage](https://img.shields.io/badge/▰_USER_GUIDE-09090B?style=flat-square&logo=gitbook&logoColor=93C5FD&labelColor=111827)](#operation-guide)
+[![License](https://img.shields.io/badge/◆_LEGAL-09090B?style=flat-square&logo=bookstack&logoColor=86EFAC&labelColor=111827)](#license-status)
 
 <br/>
 
@@ -38,14 +38,40 @@
 
 <br/>
 
-## ✦ Overview
+<div align="center">
 
-> **Aplikasi Kasir** adalah sistem point-of-sale yang dirancang untuk mempercepat proses penjualan sekaligus menjaga data transaksi, produk, dan stok tetap akurat.
+## <img src="https://img.shields.io/badge/01-09090B?style=for-the-badge&labelColor=0891B2&color=111827" height="32"> &nbsp;OVERVIEW
 
-Proyek ini mengutamakan pengalaman yang sederhana bagi pengguna sekaligus struktur kode yang mudah dipelihara bagi developer. Setiap proses dibangun dengan alur yang terukur: input, validasi, penyimpanan, konfirmasi, dan pelaporan.
+</div>
+
+<table>
+<tr>
+<td width="18%" align="center">
+
+<img src="https://cdn.simpleicons.org/cashapp/22C55E" width="72" height="72" alt="Cashier system"/>
+
+</td>
+<td width="82%">
+
+**Aplikasi Kasir** adalah sistem point-of-sale desktop yang dirancang untuk mempercepat proses penjualan sekaligus menjaga data transaksi, produk, dan stok tetap akurat.
+
+Setiap proses dibangun dengan alur terukur: **input → validasi → pemrosesan → penyimpanan → konfirmasi → pelaporan**.
+
+</td>
+</tr>
+</table>
+
+<div align="center">
+
+| `SYSTEM` | `FOCUS` | `DATA MODEL` | `INTERFACE` |
+|:---:|:---:|:---:|:---:|
+| Point-of-Sale | Operasional harian | Relasional | Desktop application |
+| **Python** | Transaksi & stok | **MySQL** | User-focused |
+
+</div>
 
 <details>
-<summary><b>🎯 Tujuan proyek</b></summary>
+<summary><b>◆ Project intelligence</b></summary>
 
 <br/>
 
@@ -58,47 +84,56 @@ Proyek ini mengutamakan pengalaman yang sederhana bagi pengguna sekaligus strukt
 
 ---
 
-## 🧭 Navigasi Cepat
+<div align="center">
 
-| Bagian | Isi |
-|:--|:--|
-| [✨ Highlight](#-highlight) | Keunggulan utama aplikasi |
-| [🧩 Fitur](#-fitur) | Capability saat ini dan roadmap |
-| [🛠 Teknologi](#-teknologi) | Stack dan dependensi |
-| [🏗 Arsitektur](#-arsitektur) | Struktur alur sistem |
-| [🚀 Memulai](#-memulai) | Instalasi dan konfigurasi |
-| [💻 Penggunaan](#-penggunaan) | Panduan operasional |
-| [📂 Struktur](#-struktur-proyek) | Peta direktori |
-| [🧪 Pengujian](#-pengujian) | Strategi dan command verifikasi |
-| [🩺 Troubleshooting](#-troubleshooting) | Masalah umum dan solusinya |
-| [💾 Backup](#-backup--pemulihan) | Cadangan dan pemulihan database |
-| [🗺 Roadmap](#-roadmap) | Rencana pengembangan |
+## <img src="https://img.shields.io/badge/02-09090B?style=for-the-badge&labelColor=312E81&color=111827" height="32"> &nbsp;NAVIGATION MATRIX
 
----
-
-## ✨ Highlight
+</div>
 
 <table>
 <tr>
-<td width="33%" valign="top">
+<td align="center" width="33%">
 
-### ⚡ Transaksi Cepat
+[![Highlights](https://img.shields.io/badge/01_—_HIGHLIGHTS-111827?style=flat-square&logo=sparkles&logoColor=C4B5FD)](#system-highlights)
 
-Antarmuka yang dirancang untuk meminimalkan langkah saat memilih produk, menentukan jumlah, dan menyelesaikan pembelian.
-
-</td>
-<td width="33%" valign="top">
-
-### 🧠 Validasi Terpusat
-
-Mengurangi risiko data tidak valid melalui pemeriksaan input sebelum transaksi disimpan ke database.
+Keunggulan utama
 
 </td>
-<td width="33%" valign="top">
+<td align="center" width="33%">
 
-### 🗃 Database Andal
+[![Features](https://img.shields.io/badge/02_—_FEATURES-111827?style=flat-square&logo=lightning&logoColor=67E8F9)](#feature-matrix)
 
-MySQL digunakan sebagai sumber penyimpanan yang terstruktur untuk produk dan riwayat transaksi.
+Kemampuan sistem
+
+</td>
+<td align="center" width="33%">
+
+[![Architecture](https://img.shields.io/badge/03_—_ARCHITECTURE-111827?style=flat-square&logo=databricks&logoColor=93C5FD)](#system-architecture)
+
+Alur dan struktur
+
+</td>
+</tr>
+<tr>
+<td align="center">
+
+[![Setup](https://img.shields.io/badge/04_—_SETUP-111827?style=flat-square&logo=rocket&logoColor=F0ABFC)](#quick-start)
+
+Instalasi cepat
+
+</td>
+<td align="center">
+
+[![Testing](https://img.shields.io/badge/05_—_TESTING-111827?style=flat-square&logo=checkmarx&logoColor=86EFAC)](#quality--testing)
+
+Validasi sistem
+
+</td>
+<td align="center">
+
+[![Operations](https://img.shields.io/badge/06_—_OPERATIONS-111827?style=flat-square&logo=proxmox&logoColor=FDBA74)](#diagnostics)
+
+Operasi & pemulihan
 
 </td>
 </tr>
@@ -106,7 +141,63 @@ MySQL digunakan sebagai sumber penyimpanan yang terstruktur untuk produk dan riw
 
 ---
 
-## 🧩 Fitur
+<div align="center">
+
+## <img src="https://img.shields.io/badge/03-09090B?style=for-the-badge&labelColor=0F766E&color=111827" height="32"> &nbsp;SYSTEM HIGHLIGHTS
+
+</div>
+
+<table>
+<tr>
+<td width="33%" valign="top" align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=rect&height=58&text=VELOCITY&fontSize=22&color=0:083344,100:0891B2&fontColor=FFFFFF" alt="Velocity"/>
+
+<br/>
+
+**Fast transaction flow**
+
+Mengurangi langkah berulang saat memilih produk, menentukan kuantitas, memeriksa total, dan menyelesaikan pembayaran.
+
+<sub>`select` · `validate` · `confirm` · `commit`</sub>
+
+</td>
+<td width="33%" valign="top" align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=rect&height=58&text=PRECISION&fontSize=22&color=0:312E81,100:7C3AED&fontColor=FFFFFF" alt="Precision"/>
+
+<br/>
+
+**Centralized validation**
+
+Data divalidasi sebelum disimpan sehingga stok, kuantitas, harga, dan subtotal tetap konsisten.
+
+<sub>`guard` · `normalize` · `verify` · `reject`</sub>
+
+</td>
+<td width="33%" valign="top" align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=rect&height=58&text=RESILIENCE&fontSize=22&color=0:14532D,100:16A34A&fontColor=FFFFFF" alt="Resilience"/>
+
+<br/>
+
+**Reliable persistence**
+
+MySQL menyimpan katalog dan transaksi dengan transaksi atomic, relasi, constraint, dan audit operasional.
+
+<sub>`lock` · `commit` · `rollback` · `recover`</sub>
+
+</td>
+</tr>
+</table>
+
+---
+
+<div align="center">
+
+## <img src="https://img.shields.io/badge/04-09090B?style=for-the-badge&labelColor=7C3AED&color=111827" height="32"> &nbsp;FEATURE MATRIX
+
+</div>
 
 ### <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/◉_CORE_ENGINE-0891B2?style=flat-square&logo=lightning&logoColor=FFFFFF&labelColor=0C4A6E"><img src="https://img.shields.io/badge/◉_CORE_ENGINE-0891B2?style=flat-square&logo=lightning&logoColor=FFFFFF&labelColor=0C4A6E" height="22"></picture> Transaksi
 
@@ -134,7 +225,11 @@ MySQL digunakan sebagai sumber penyimpanan yang terstruktur untuk produk dan riw
 
 ---
 
-## 🛠 Teknologi
+<div align="center">
+
+## <img src="https://img.shields.io/badge/05-09090B?style=for-the-badge&labelColor=1D4ED8&color=111827" height="32"> &nbsp;TECHNOLOGY STACK
+
+</div>
 
 <div align="center">
 
@@ -181,7 +276,11 @@ MySQL digunakan sebagai sumber penyimpanan yang terstruktur untuk produk dan riw
 
 ---
 
-## 🏗 Arsitektur
+<div align="center">
+
+## <img src="https://img.shields.io/badge/06-09090B?style=for-the-badge&labelColor=0891B2&color=111827" height="32"> &nbsp;SYSTEM ARCHITECTURE
+
+</div>
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables': {'primaryColor':'#111827','primaryTextColor':'#F8FAFC','primaryBorderColor':'#22D3EE','lineColor':'#64748B','secondaryColor':'#312E81','tertiaryColor':'#0F172A','clusterBkg':'#0B1020','clusterBorder':'#334155','edgeLabelBackground':'#111827','fontFamily':'JetBrains Mono, monospace'}}}%%
@@ -292,7 +391,11 @@ sequenceDiagram
 
 ---
 
-## ◈ Model Data
+<div align="center">
+
+## <img src="https://img.shields.io/badge/07-09090B?style=for-the-badge&labelColor=0369A1&color=111827" height="32"> &nbsp;DATA MODEL
+
+</div>
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables': {'primaryColor':'#111827','primaryTextColor':'#F8FAFC','primaryBorderColor':'#22D3EE','lineColor':'#64748B','fontFamily':'JetBrains Mono, monospace'}}}%%
@@ -361,15 +464,39 @@ CREATE INDEX idx_detail_produk ON detail_transaksi(produk_id);
 
 ---
 
-## 🚀 Memulai
+<div align="center">
+
+## <img src="https://img.shields.io/badge/08-09090B?style=for-the-badge&labelColor=9333EA&color=111827" height="32"> &nbsp;QUICK START
+
+</div>
 
 ### 1. Prasyarat
 
-| Persyaratan | Versi minimum |
-|:--|:--|
-| Python | 3.10+ |
-| MySQL | 8.0+ |
-| Git | Versi terbaru |
+<table>
+<tr>
+<td align="center" width="33%">
+
+<img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
+
+<sub>Runtime & package environment</sub>
+
+</td>
+<td align="center" width="33%">
+
+<img src="https://img.shields.io/badge/MySQL-8.0+-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL"/>
+
+<sub>Primary relational database</sub>
+
+</td>
+<td align="center" width="33%">
+
+<img src="https://img.shields.io/badge/Git-LATEST-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git"/>
+
+<sub>Source & release control</sub>
+
+</td>
+</tr>
+</table>
 
 ### 2. Kloning repository
 
@@ -512,37 +639,51 @@ Test suite         : 0 failures
 
 <div align="center">
 
-[![Python Runtime](https://img.shields.io/badge/⌬_RUNTIME-PYTHON_3.10+-111827?style=for-the-badge&logo=python&logoColor=38BDF8&labelColor=0F172A)](#-memulai)
-[![MySQL Engine](https://img.shields.io/badge/◈_ENGINE-MYSQL_8.0+-111827?style=for-the-badge&logo=mysql&logoColor=60A5FA&labelColor=0F172A)](#-memulai)
+[![Python Runtime](https://img.shields.io/badge/⌬_RUNTIME-PYTHON_3.10+-111827?style=for-the-badge&logo=python&logoColor=38BDF8&labelColor=0F172A)](#quick-start)
+[![MySQL Engine](https://img.shields.io/badge/◈_ENGINE-MYSQL_8.0+-111827?style=for-the-badge&logo=mysql&logoColor=60A5FA&labelColor=0F172A)](#quick-start)
 
 </div>
 
 ---
 
-## 💻 Penggunaan
+<div align="center">
+
+## <img src="https://img.shields.io/badge/09-09090B?style=for-the-badge&labelColor=BE185D&color=111827" height="32"> &nbsp;OPERATION GUIDE
+
+</div>
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-### 🛒 Membuat transaksi
+<div align="center">
+
+**◉ TRANSACTION WORKFLOW**
+
+</div>
 
 1. Jalankan aplikasi dan buka menu kasir.
 2. Pilih produk yang akan dijual.
 3. Masukkan kuantitas.
 4. Periksa ringkasan total.
 5. Konfirmasi untuk menyimpan transaksi.
+6. Verifikasi bukti dan stok setelah commit.
 
 </td>
 <td width="50%" valign="top">
 
-### 📦 Mengelola produk
+<div align="center">
+
+**⬡ INVENTORY WORKFLOW**
+
+</div>
 
 1. Buka menu manajemen produk.
 2. Tambahkan nama, harga, dan stok.
 3. Simpan perubahan.
 4. Gunakan pencarian untuk menemukan item.
 5. Perbarui data saat stok berubah.
+6. Konfirmasi perubahan sebelum keluar.
 
 </td>
 </tr>
@@ -666,7 +807,11 @@ Contoh di atas menggunakan transaksi database atomic: seluruh stok dan detail pe
 
 ---
 
-## 📂 Struktur Proyek
+<div align="center">
+
+## <img src="https://img.shields.io/badge/10-09090B?style=for-the-badge&labelColor=4F46E5&color=111827" height="32"> &nbsp;PROJECT STRUCTURE
+
+</div>
 
 ```text
 .
@@ -691,7 +836,11 @@ Contoh di atas menggunakan transaksi database atomic: seluruh stok dan detail pe
 
 ---
 
-## 🧪 Quality Checklist
+<div align="center">
+
+## <img src="https://img.shields.io/badge/11A-09090B?style=for-the-badge&labelColor=166534&color=111827" height="32"> &nbsp;RELEASE GATE
+
+</div>
 
 <details open>
 <summary><strong>Checklist sebelum release</strong></summary>
@@ -711,7 +860,11 @@ Contoh di atas menggunakan transaksi database atomic: seluruh stok dan detail pe
 
 ---
 
-## 🧪 Pengujian
+<div align="center">
+
+## <img src="https://img.shields.io/badge/11-09090B?style=for-the-badge&labelColor=15803D&color=111827" height="32"> &nbsp;QUALITY & TESTING
+
+</div>
 
 Pengujian harus membedakan perilaku normal, kondisi batas, dan kegagalan database.
 
@@ -767,7 +920,11 @@ python -m pytest tests/ -x
 
 ---
 
-## 🩺 Troubleshooting
+<div align="center">
+
+## <img src="https://img.shields.io/badge/12-09090B?style=for-the-badge&labelColor=B45309&color=111827" height="32"> &nbsp;DIAGNOSTICS
+
+</div>
 
 <details>
 <summary><strong>Access denied for user</strong></summary>
@@ -842,7 +999,11 @@ Baris yang muncul menunjukkan transaksi yang memerlukan investigasi atau koreksi
 
 ---
 
-## 💾 Backup & Pemulihan
+<div align="center">
+
+## <img src="https://img.shields.io/badge/13-09090B?style=for-the-badge&labelColor=0369A1&color=111827" height="32"> &nbsp;BACKUP & RECOVERY
+
+</div>
 
 Backup rutin wajib dilakukan sebelum deployment, pembaruan skema, atau migrasi data.
 
@@ -881,7 +1042,11 @@ Sebelum pemulihan produksi:
 
 ---
 
-## 🗺 Roadmap
+<div align="center">
+
+## <img src="https://img.shields.io/badge/14-09090B?style=for-the-badge&labelColor=7E22CE&color=111827" height="32"> &nbsp;ROADMAP
+
+</div>
 
 | Phase | Status | Sasaran | Penerimaan |
 |:--|:--:|:--|:--|
@@ -898,7 +1063,11 @@ Fase `Reliability` merupakan prasyarat sebelum fitur keamanan dan analitik diper
 
 ---
 
-## ❓ FAQ
+<div align="center">
+
+## <img src="https://img.shields.io/badge/15-09090B?style=for-the-badge&labelColor=9D174D&color=111827" height="32"> &nbsp;KNOWLEDGE BASE
+
+</div>
 
 <details>
 <summary><strong>Apakah aplikasi membutuhkan internet?</strong></summary>
@@ -923,7 +1092,11 @@ Gunakan migration atau schema versioning agar perubahan tabel dapat dilacak dan 
 
 ---
 
-## 🤝 Kontribusi
+<div align="center">
+
+## <img src="https://img.shields.io/badge/16-09090B?style=for-the-badge&labelColor=059669&color=111827" height="32"> &nbsp;CONTRIBUTION PROTOCOL
+
+</div>
 
 Kontribusi dapat berupa fitur, perbaikan bug, dokumentasi, pengujian, atau peningkatan kualitas data.
 
@@ -988,7 +1161,11 @@ git push origin feature/nama-fitur
 
 ---
 
-## 🔒 Lisensi
+<div align="center">
+
+## <img src="https://img.shields.io/badge/17-09090B?style=for-the-badge&labelColor=334155&color=111827" height="32"> &nbsp;LICENSE STATUS
+
+</div>
 
 Lisensi belum ditentukan. Repository ini belum memiliki izin distribusi atau penggunaan umum yang jelas.
 
