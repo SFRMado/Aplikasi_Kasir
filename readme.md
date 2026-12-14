@@ -571,7 +571,7 @@ stateDiagram-v2
 <a id="data-model"></a>
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables': {'primaryColor':'#071022','primaryTextColor':'#F4F8FF','primaryBorderColor':'#2997FF','lineColor':'#276EBA','secondaryColor':'#112A4F','tertiaryColor':'#09152B','clusterBkg':'#09152B','clusterBorder':'#2997FF','edgeLabelBackground':'#071022','erEntityFill':'#0B1C36','erEntityBorder':'#2E9BFF','erAttributeFillOdd':'#DCEEFF','erAttributeFillEven':'#9FC5EA','erAttributeHeaderColor':'#132B63','erAttributeTextColor':'#071022','erLabelColor':'#F4F8FF','erRelationshipLabelColor':'#F4F8FF','erRelationshipLabelBackground':'#071022','erRelationshipLineColor':'#276EBA','fontFamily':'JetBrains Mono, monospace'}}}%%
+%%{init: {'theme':'base','themeVariables': {'primaryColor':'#111827','primaryTextColor':'#F8FAFC','primaryBorderColor':'#22D3EE','lineColor':'#64748B','fontFamily':'JetBrains Mono, monospace'}}}%%
 erDiagram
     PRODUK ||--o{ DETAIL_TRANSAKSI : "dijual dalam"
     TRANSAKSI ||--|{ DETAIL_TRANSAKSI : "memiliki"
@@ -601,42 +601,15 @@ erDiagram
     }
 ```
 
-<table>
-<tr>
-<td align="center" width="33%" bgcolor="#132B63">
+<div align="center">
 
-**<font color="#FFFFFF">PRODUK</font>**
+| `PRODUK` | `TRANSAKSI` | `DETAIL_TRANSAKSI` |
+|:---:|:---:|:---:|
+| Master katalog | Header penjualan | Item transaksi |
+| Menyimpan stok | Menyimpan total | Menyimpan harga dan kuantitas |
+| Sumber referensi | Induk dokumen | Relasi detail |
 
-<sub><font color="#CFE3FF">Master katalog</font></sub>
-
-</td>
-<td align="center" width="33%" bgcolor="#132B63">
-
-**<font color="#FFFFFF">TRANSAKSI</font>**
-
-<sub><font color="#CFE3FF">Header penjualan</font></sub>
-
-</td>
-<td align="center" width="33%" bgcolor="#132B63">
-
-**<font color="#FFFFFF">DETAIL_TRANSAKSI</font>**
-
-<sub><font color="#CFE3FF">Item transaksi</font></sub>
-
-</td>
-</tr>
-<tr>
-<td align="center" bgcolor="#09152B">
-<font color="#DCEEFF">Menyimpan stok dan harga aktif</font>
-</td>
-<td align="center" bgcolor="#09152B">
-<font color="#DCEEFF">Menyimpan total dan waktu jual</font>
-</td>
-<td align="center" bgcolor="#09152B">
-<font color="#DCEEFF">Menyimpan snapshot produk dan kuantitas</font>
-</td>
-</tr>
-</table>
+</div>
 
 ### Aturan integritas
 
