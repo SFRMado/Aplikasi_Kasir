@@ -571,7 +571,7 @@ stateDiagram-v2
 <a id="data-model"></a>
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables': {'primaryColor':'#111827','primaryTextColor':'#F8FAFC','primaryBorderColor':'#22D3EE','lineColor':'#64748B','fontFamily':'JetBrains Mono, monospace'}}}%%
+%%{init: {'theme':'base','themeVariables': {'background':'#09152B','primaryColor':'#132B63','primaryTextColor':'#F4F8FF','primaryBorderColor':'#2997FF','lineColor':'#276EBA','secondaryColor':'#0B1C36','tertiaryColor':'#09152B','edgeLabelBackground':'#09152B','erEntityFill':'#0B1C36','erEntityBorder':'#2997FF','erAttributeFillOdd':'#DCEEFF','erAttributeFillEven':'#9FC5EA','erAttributeHeaderColor':'#132B63','erAttributeTextColor':'#071022','erLabelColor':'#F4F8FF','erRelationshipLabelColor':'#F4F8FF','erRelationshipLabelBackground':'#09152B','erRelationshipLineColor':'#276EBA','fontFamily':'JetBrains Mono, monospace'}}}%%
 erDiagram
     PRODUK ||--o{ DETAIL_TRANSAKSI : "dijual dalam"
     TRANSAKSI ||--|{ DETAIL_TRANSAKSI : "memiliki"
