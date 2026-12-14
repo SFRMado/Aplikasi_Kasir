@@ -1,78 +1,286 @@
-<h1 align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=35&duration=2500&pause=800&color=00F7FF&center=true&vCenter=true&width=900&lines=✨+APLIKASI+KASIR;🚀+SYSTEM+OF+THE+CASHIER;⚡+ELEGANT+%7C+%26+%7C+POWERFUL" />
-</h1>
+# Aplikasi Kasir
 
-<p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=40&duration=500&pause=300&color=FFFFFF&center=true&vCenter=true&width=800&lines=W;W+E;W+E+L;W+E+L+C;W+E+L+C+O;W+E+L+C+O+M;W+E+L+C+O+M+E" />
-</p>
+<div align="center">
 
----
+<img
+  src="https://capsule-render.vercel.app/api?type=waving&height=220&text=Aplikasi%20Kasir&fontSize=58&fontAlignY=38&color=gradient&customColorList=6,11,20&fontColor=FFFFFF&animation=twinkling"
+  alt="Aplikasi Kasir banner"
+/>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/STATUS-ACTIVE-00F7FF?style=for-the-badge&logo=github"/>
-  <img src="https://img.shields.io/badge/BUILD-STABLE-0AFF99?style=for-the-badge&logo=vercel"/>
-  <img src="https://img.shields.io/badge/POWERED%20BY-PYTHON-FFD43B?style=for-the-badge&logo=python"/>
-  <img src="https://img.shields.io/badge/UI-FUTURISTIC-blueviolet?style=for-the-badge"/>
-</p>
+**Sistem kasir modern, cepat, dan modular untuk mengelola transaksi secara efisien.**
 
----
+[Overview](#overview) · [Fitur](#fitur) · [Teknologi](#teknologi) · [Memulai](#memulai) · [Penggunaan](#penggunaan) · [Kontribusi](#kontribusi)
 
-🌟 APLIKASI KASIR
-> _“A system crafted with logic, beauty, and purpose.”_
+<br/>
 
----
+![Status](https://img.shields.io/badge/status-active-22c55e?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![License](https://img.shields.io/badge/license-TBD-a855f7?style=for-the-badge)
 
-🧭 Tentang Projek
+</div>
 
-Projek ini adalah sebuah sistem yang dirancang untuk memberikan pengalaman  
-**interaktif, efisien, modern, dan futuristik** dalam pengolahan data.
+<br/>
 
-✨ Fokus utama:
-- ⚡ Performa cepat
-- 🎨 Tampilan elegan
-- 🧩 Struktur kode rapi
-- 🚀 Pengalaman user modern
+## Overview
 
----
+**Aplikasi Kasir** adalah proyek sistem point-of-sale yang dirancang untuk membantu proses penjualan, pencatatan transaksi, pengelolaan data, dan pelaporan melalui antarmuka yang ringkas dan responsif.
 
-🧪 Fitur Utama
+> Menggabungkan performa Python, penyimpanan MySQL, dan alur kerja yang mudah dipelajari dalam satu sistem modular.
 
-🚀 **Core Features**
-- 🔹 Manajemen data dinamis
-- 🔹 UI interaktif & responsif
-- 🔹 Integrasi database
+<div align="center">
 
-🎯 **Advanced Features**
-- 🔸 Efek visual modern
-- 🔸 Sistem modular
-- 🔸 Optimisasi performa
+| Cepat | Terorganisir | Skalabel |
+|:---:|:---:|:---:|
+| Proses transaksi yang ringkas | Struktur kode yang mudah dipelihara | Siap dikembangkan menjadi modul baru |
 
-Programming language that are used in these project 
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=python,mysql,git,github,vscode" />
-</p>
+</div>
 
 ---
 
-<h2 align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=28&duration=2000&pause=1000&color=FF0000&center=true&vCenter=true&width=900&lines=Nothing+Is+True...;Everything+Is+Permitted." />
-</h2>
+## Fitur
 
-<p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=20&duration=3000&pause=500&color=AAAAAA&center=true&vCenter=true&width=900&lines=Surpass+the+rules.;Redefine+the+system.;Control+the+flow." />
-</p>
+### Transaksi
+
+- [x] Tambah, ubah, dan hapus data transaksi
+- [x] Pencarian dan filter data
+- [x] Perhitungan total secara dinamis
+- [ ] Riwayat transaksi lanjutan
+
+### Data & Pelaporan
+
+- [x] Integrasi database MySQL
+- [x] Pengelolaan data terstruktur
+- [ ] Ekspor laporan ke PDF atau Excel
+- [ ] Dashboard analitik
+
+### Pengalaman Pengguna
+
+- [x] Antarmuka interaktif dan responsif
+- [x] Tampilan yang ringkas dan mudah digunakan
+- [x] Arsitektur modular
+- [ ] Tema gelap dan cerah
 
 ---
 
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:FF0000,100:000000&height=140&section=footer"/>
-</p>
+## Teknologi
 
-<p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=35&duration=2000&pause=500&color=00F7FF&center=true&vCenter=true&width=300&lines=SFR;S+F+R;SFR;S+F+R" />
-</p>
+<div align="center">
 
-<p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=18&duration=3000&pause=1000&color=555555&center=true&vCenter=true&width=900&lines=~+Living+in+the+Darkness,+Shallow,+Empty,+and+Broken+World+~;~+crafted+by+SFR+~" />
-</p>
+[![Python](https://skillicons.dev/icons?i=python)](https://www.python.org/)
+[![MySQL](https://skillicons.dev/icons?i=mysql)](https://www.mysql.com/)
+[![Git](https://skillicons.dev/icons?i=git)](https://git-scm.com/)
+[![GitHub](https://skillicons.dev/icons?i=github)](https://github.com/)
+[![VS Code](https://skillicons.dev/icons?i=vscode)](https://code.visualstudio.com/)
+
+</div>
+
+| Komponen | Teknologi | Peran |
+|---|---|---|
+| Bahasa | Python | Logika aplikasi dan pemrosesan transaksi |
+| Database | MySQL | Penyimpanan dan pengelolaan data |
+| VCS | Git & GitHub | Kolaborasi dan version control |
+| Editor | Visual Studio Code | Lingkungan pengembangan |
+
+---
+
+## Memulai
+
+### Prasyarat
+
+Pastikan perangkat telah memiliki:
+
+- Python 3.10 atau lebih baru
+- MySQL 8.0 atau lebih baru
+- Git
+- Akun database MySQL
+
+### Instalasi
+
+```bash
+# Clone repository
+git clone https://github.com/USERNAME/NAMA-REPOSITORY.git
+cd NAMA-REPOSITORY
+
+# Buat environment virtual
+python -m venv .venv
+
+# Aktifkan environment virtual
+# Windows
+.venv\Scripts\activate
+
+# Linux atau macOS
+source .venv/bin/activate
+
+# Instal dependency
+pip install -r requirements.txt
+```
+
+### Konfigurasi Database
+
+Salin dan sesuaikan nilai pada file konfigurasi atau environment variable aplikasi:
+
+```env
+DB_HOST=localhost
+DB_PORT=3306
+DB_NAME=kasir_db
+DB_USER=root
+DB_PASSWORD=your_password
+```
+
+Contoh skema awal:
+
+```sql
+CREATE DATABASE IF NOT EXISTS kasir_db;
+
+USE kasir_db;
+
+CREATE TABLE IF NOT EXISTS produk (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nama VARCHAR(100) NOT NULL,
+    harga DECIMAL(12, 2) NOT NULL,
+    stok INT NOT NULL DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS transaksi (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    total DECIMAL(12, 2) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+### Menjalankan Aplikasi
+
+Sesuaikan command berikut dengan entry point proyek:
+
+```bash
+python main.py
+```
+
+---
+
+## Penggunaan
+
+<details>
+<summary><strong>Melihat daftar produk</strong></summary>
+
+```text
+1. Buka aplikasi.
+2. Masuk ke menu Produk.
+3. Gunakan pencarian untuk menemukan item.
+```
+
+</details>
+
+<details>
+<summary><strong>Membuat transaksi</strong></summary>
+
+```text
+1. Pilih produk yang akan dibeli.
+2. Tentukan jumlah barang.
+3. Periksa ringkasan total.
+4. Selesaikan dan simpan transaksi.
+```
+
+</details>
+
+<details>
+<summary><strong>Mengelola database</strong></summary>
+
+Pastikan koneksi MySQL sudah aktif sebelum menjalankan aplikasi. Gunakan backup database secara rutin dan jangan commit credential ke repository.
+
+</details>
+
+---
+
+## Struktur Direktori
+
+```text
+.
+├── src/
+│   ├── config/
+│   ├── models/
+│   ├── services/
+│   └── views/
+├── database/
+├── tests/
+├── main.py
+├── requirements.txt
+└── README.md
+```
+
+> Struktur dapat disesuaikan dengan bentuk proyek yang sebenarnya.
+
+---
+
+## Alur Pengembangan
+
+```mermaid
+flowchart LR
+    A[Pengguna] --> B[Pilih Produk]
+    B --> C[Masukkan Transaksi]
+    C --> D[Validasi Data]
+    D --> E[(Database MySQL)]
+    E --> F[Ringkasan & Konfirmasi]
+```
+
+---
+
+## Roadmap
+
+- [ ] Dokumentasi API dan database
+- [ ] Unit test dan integration test
+- [ ] Sistem autentikasi
+- [ ] Role pengguna: admin dan kasir
+- [ ] Export laporan
+- [ ] Dashboard analitik
+- [ ] Tema visual lanjutan
+
+---
+
+## Kontribusi
+
+Kontribusi sangat diterima. Untuk berkontribusi:
+
+1. Fork repository
+2. Buat branch fitur:
+
+   ```bash
+   git checkout -b feature/nama-fitur
+   ```
+
+3. Commit perubahan:
+
+   ```bash
+   git commit -m "feat: menambahkan nama-fitur"
+   ```
+
+4. Push branch:
+
+   ```bash
+   git push origin feature/nama-fitur
+   ```
+
+5. Buka Pull Request
+
+---
+
+## Lisensi
+
+Lisensi belum ditentukan. Tambahkan file `LICENSE` sebelum proyek dipublikasikan untuk penggunaan umum.
+
+---
+
+<div align="center">
+
+**Aplikasi Kasir**
+
+<sub>Dibuat dengan Python, MySQL, dan semangat membangun solusi yang lebih baik.</sub>
+
+<img
+  src="https://capsule-render.vercel.app/api?type=waving&height=120&section=footer&color=gradient&customColorList=6,11,20"
+  alt="Footer banner"
+/>
+
+</div>
