@@ -40,7 +40,7 @@
 
 <div align="center">
 
-## <img src="https://img.shields.io/badge/01_//_OVERVIEW-09090B?style=for-the-badge&labelColor=0891B2&color=111827&logo=databricks&logoColor=67E8F9" height="32">
+## <img src="https://img.shields.io/badge/01_◈_OVERVIEW-09090B?style=for-the-badge&labelColor=0891B2&color=111827&logo=databricks&logoColor=67E8F9" height="32">
 
 </div>
 
@@ -86,7 +86,7 @@ Setiap proses dibangun dengan alur terukur: **input → validasi → pemrosesan 
 
 <div align="center">
 
-## <img src="https://img.shields.io/badge/02_//_NAVIGATION_MATRIX-09090B?style=for-the-badge&labelColor=312E81&color=111827&logo=gitbook&logoColor=C4B5FD" height="32">
+## <img src="https://img.shields.io/badge/02_⟐_NAVIGATION_MATRIX-09090B?style=for-the-badge&labelColor=312E81&color=111827&logo=gitbook&logoColor=C4B5FD" height="32">
 
 </div>
 
@@ -94,21 +94,21 @@ Setiap proses dibangun dengan alur terukur: **input → validasi → pemrosesan 
 <tr>
 <td align="center" width="33%">
 
-[![Highlights](https://img.shields.io/badge/01_//_SYSTEM_HIGHLIGHTS-09090B?style=for-the-badge&logo=sparkles&logoColor=C4B5FD&labelColor=312E81&color=111827)](#system-highlights)
+[![Highlights](https://img.shields.io/badge/01_⟡_SYSTEM_HIGHLIGHTS-09090B?style=for-the-badge&logo=sparkles&logoColor=C4B5FD&labelColor=312E81&color=111827)](#system-highlights)
 
 <sub>Keunggulan utama</sub>
 
 </td>
 <td align="center" width="33%">
 
-[![Features](https://img.shields.io/badge/02_//_CAPABILITY_MAP-09090B?style=for-the-badge&logo=lightning&logoColor=67E8F9&labelColor=312E81&color=111827)](#feature-matrix)
+[![Features](https://img.shields.io/badge/02_⌁_CAPABILITY_MAP-09090B?style=for-the-badge&logo=lightning&logoColor=67E8F9&labelColor=312E81&color=111827)](#feature-matrix)
 
 <sub>Kemampuan sistem</sub>
 
 </td>
 <td align="center" width="33%">
 
-[![Architecture](https://img.shields.io/badge/03_//_SYSTEM_ARCHITECTURE-09090B?style=for-the-badge&logo=databricks&logoColor=93C5FD&labelColor=312E81&color=111827)](#system-architecture)
+[![Architecture](https://img.shields.io/badge/03_⬡_SYSTEM_ARCHITECTURE-09090B?style=for-the-badge&logo=databricks&logoColor=93C5FD&labelColor=312E81&color=111827)](#system-architecture)
 
 <sub>Alur dan struktur</sub>
 
@@ -117,21 +117,21 @@ Setiap proses dibangun dengan alur terukur: **input → validasi → pemrosesan 
 <tr>
 <td align="center">
 
-[![Setup](https://img.shields.io/badge/04_//_QUICK_DEPLOY-09090B?style=for-the-badge&logo=rocket&logoColor=F0ABFC&labelColor=312E81&color=111827)](#quick-start)
+[![Setup](https://img.shields.io/badge/04_◎_QUICK_DEPLOY-09090B?style=for-the-badge&logo=rocket&logoColor=F0ABFC&labelColor=312E81&color=111827)](#quick-start)
 
 <sub>Instalasi cepat</sub>
 
 </td>
 <td align="center">
 
-[![Testing](https://img.shields.io/badge/05_//_QUALITY_GATE-09090B?style=for-the-badge&logo=checkmarx&logoColor=86EFAC&labelColor=312E81&color=111827)](#quality-and-testing)
+[![Testing](https://img.shields.io/badge/05_△_QUALITY_GATE-09090B?style=for-the-badge&logo=checkmarx&logoColor=86EFAC&labelColor=312E81&color=111827)](#quality-and-testing)
 
 <sub>Validasi sistem</sub>
 
 </td>
 <td align="center">
 
-[![Operations](https://img.shields.io/badge/06_//_OPERATIONS_CONSOLE-09090B?style=for-the-badge&logo=proxmox&logoColor=FDBA74&labelColor=312E81&color=111827)](#diagnostics)
+[![Operations](https://img.shields.io/badge/06_◇_OPERATIONS_CONSOLE-09090B?style=for-the-badge&logo=proxmox&logoColor=FDBA74&labelColor=312E81&color=111827)](#diagnostics)
 
 <sub>Operasi dan pemulihan</sub>
 
@@ -143,7 +143,7 @@ Setiap proses dibangun dengan alur terukur: **input → validasi → pemrosesan 
 
 <div align="center">
 
-## <img src="https://img.shields.io/badge/03_//_SYSTEM_HIGHLIGHTS-09090B?style=for-the-badge&labelColor=0F766E&color=111827&logo=sparkles&logoColor=5EEAD4" height="32">
+## <img src="https://img.shields.io/badge/03_⟡_SYSTEM_HIGHLIGHTS-09090B?style=for-the-badge&labelColor=0F766E&color=111827&logo=sparkles&logoColor=5EEAD4" height="32">
 
 </div>
 
@@ -197,7 +197,7 @@ MySQL menyimpan katalog dan transaksi dengan transaksi atomic, relasi, constrain
 
 <div align="center">
 
-## <img src="https://img.shields.io/badge/04_//_FEATURE_MATRIX-09090B?style=for-the-badge&labelColor=7C3AED&color=111827&logo=lightning&logoColor=C4B5FD" height="32">
+## <img src="https://img.shields.io/badge/04_⌁_FEATURE_MATRIX-09090B?style=for-the-badge&labelColor=7C3AED&color=111827&logo=lightning&logoColor=C4B5FD" height="32">
 
 </div>
 
@@ -231,7 +231,7 @@ MySQL menyimpan katalog dan transaksi dengan transaksi atomic, relasi, constrain
 
 <div align="center">
 
-## <img src="https://img.shields.io/badge/05_//_TECHNOLOGY_STACK-09090B?style=for-the-badge&labelColor=1D4ED8&color=111827&logo=stackblitz&logoColor=93C5FD" height="32">
+## <img src="https://img.shields.io/badge/05_⬡_TECHNOLOGY_STACK-09090B?style=for-the-badge&labelColor=1D4ED8&color=111827&logo=stackblitz&logoColor=93C5FD" height="32">
 
 </div>
 
@@ -280,7 +280,7 @@ MySQL menyimpan katalog dan transaksi dengan transaksi atomic, relasi, constrain
 
 <div align="center">
 
-## <img src="https://img.shields.io/badge/06_//_SYSTEM_ARCHITECTURE-09090B?style=for-the-badge&labelColor=0891B2&color=111827&logo=databricks&logoColor=67E8F9" height="32">
+## <img src="https://img.shields.io/badge/06_◆_SYSTEM_ARCHITECTURE-09090B?style=for-the-badge&labelColor=0891B2&color=111827&logo=databricks&logoColor=67E8F9" height="32">
 
 </div>
 
@@ -376,7 +376,7 @@ sequenceDiagram
 
 <div align="center">
 
-## <img src="https://img.shields.io/badge/07_//_DATA_MODEL-09090B?style=for-the-badge&labelColor=0369A1&color=111827&logo=databricks&logoColor=7DD3FC" height="32">
+## <img src="https://img.shields.io/badge/07_◫_DATA_MODEL-09090B?style=for-the-badge&labelColor=0369A1&color=111827&logo=databricks&logoColor=7DD3FC" height="32">
 
 </div>
 
@@ -447,7 +447,7 @@ CREATE INDEX idx_detail_produk ON detail_transaksi(produk_id);
 
 <div align="center">
 
-## <img src="https://img.shields.io/badge/08_//_QUICK_START-09090B?style=for-the-badge&labelColor=9333EA&color=111827&logo=rocket&logoColor=F0ABFC" height="32">
+## <img src="https://img.shields.io/badge/08_◎_QUICK_START-09090B?style=for-the-badge&labelColor=9333EA&color=111827&logo=rocket&logoColor=F0ABFC" height="32">
 
 </div>
 
@@ -605,7 +605,7 @@ Checklist keberhasilan:
 
 <div align="center">
 
-## <img src="https://img.shields.io/badge/09_//_OPERATION_GUIDE-09090B?style=for-the-badge&labelColor=BE185D&color=111827&logo=gitbook&logoColor=F9A8D4" height="32">
+## <img src="https://img.shields.io/badge/09_▰_OPERATION_GUIDE-09090B?style=for-the-badge&labelColor=BE185D&color=111827&logo=gitbook&logoColor=F9A8D4" height="32">
 
 </div>
 
@@ -764,7 +764,7 @@ Blok ini menggunakan satu transaksi database: setiap perubahan stok dan detail p
 
 <div align="center">
 
-## <img src="https://img.shields.io/badge/10_//_PROJECT_STRUCTURE-09090B?style=for-the-badge&labelColor=4F46E5&color=111827&logo=files&logoColor=A5B4FC" height="32">
+## <img src="https://img.shields.io/badge/10_▦_PROJECT_STRUCTURE-09090B?style=for-the-badge&labelColor=4F46E5&color=111827&logo=files&logoColor=A5B4FC" height="32">
 
 </div>
 
@@ -791,7 +791,7 @@ Blok ini menggunakan satu transaksi database: setiap perubahan stok dan detail p
 
 <div align="center">
 
-## <img src="https://img.shields.io/badge/11_//_QUALITY_AND_TESTING-09090B?style=for-the-badge&labelColor=15803D&color=111827&logo=checkmarx&logoColor=86EFAC" height="32">
+## <img src="https://img.shields.io/badge/11_△_QUALITY_AND_TESTING-09090B?style=for-the-badge&labelColor=15803D&color=111827&logo=checkmarx&logoColor=86EFAC" height="32">
 
 </div>
 
@@ -851,7 +851,7 @@ python -m pytest tests/ -x
 
 <div align="center">
 
-## <img src="https://img.shields.io/badge/12_//_DIAGNOSTICS-09090B?style=for-the-badge&labelColor=B45309&color=111827&logo=proxmox&logoColor=FDBA74" height="32">
+## <img src="https://img.shields.io/badge/12_⌬_DIAGNOSTICS-09090B?style=for-the-badge&labelColor=B45309&color=111827&logo=proxmox&logoColor=FDBA74" height="32">
 
 </div>
 
@@ -936,7 +936,7 @@ HAVING t.total <> COALESCE(SUM(dt.subtotal), 0);
 
 <div align="center">
 
-## <img src="https://img.shields.io/badge/13_//_BACKUP_AND_RECOVERY-09090B?style=for-the-badge&labelColor=0369A1&color=111827&logo=database&logoColor=7DD3FC" height="32">
+## <img src="https://img.shields.io/badge/13_⟳_BACKUP_AND_RECOVERY-09090B?style=for-the-badge&labelColor=0369A1&color=111827&logo=database&logoColor=7DD3FC" height="32">
 
 </div>
 
@@ -977,7 +977,7 @@ Sebelum pemulihan:
 
 <div align="center">
 
-## <img src="https://img.shields.io/badge/14_//_ROADMAP-09090B?style=for-the-badge&labelColor=7E22CE&color=111827&logo=roadmap&logoColor=D8B4FE" height="32">
+## <img src="https://img.shields.io/badge/14_➜_ROADMAP-09090B?style=for-the-badge&labelColor=7E22CE&color=111827&logo=roadmap&logoColor=D8B4FE" height="32">
 
 </div>
 
@@ -998,7 +998,7 @@ Fase `Reliability` merupakan prasyarat sebelum fitur keamanan dan analitik diper
 
 <div align="center">
 
-## <img src="https://img.shields.io/badge/15_//_KNOWLEDGE_BASE-09090B?style=for-the-badge&labelColor=9D174D&color=111827&logo=gitbook&logoColor=F9A8D4" height="32">
+## <img src="https://img.shields.io/badge/15_◎_KNOWLEDGE_BASE-09090B?style=for-the-badge&labelColor=9D174D&color=111827&logo=gitbook&logoColor=F9A8D4" height="32">
 
 </div>
 
@@ -1048,7 +1048,7 @@ Mulai dari model dan integritas data, lalu implementasikan service atau logika b
 
 <div align="center">
 
-## <img src="https://img.shields.io/badge/16_//_CONTRIBUTION_PROTOCOL-09090B?style=for-the-badge&labelColor=059669&color=111827&logo=github&logoColor=86EFAC" height="32">
+## <img src="https://img.shields.io/badge/16_⟡_CONTRIBUTION_PROTOCOL-09090B?style=for-the-badge&labelColor=059669&color=111827&logo=github&logoColor=86EFAC" height="32">
 
 </div>
 
@@ -1095,7 +1095,7 @@ git push origin feature/nama-fitur
 
 <div align="center">
 
-## <img src="https://img.shields.io/badge/17_//_LICENSE_STATUS-09090B?style=for-the-badge&labelColor=334155&color=111827&logo=bookstack&logoColor=CBD5E1" height="32">
+## <img src="https://img.shields.io/badge/17_◇_LICENSE_STATUS-09090B?style=for-the-badge&labelColor=334155&color=111827&logo=bookstack&logoColor=CBD5E1" height="32">
 
 </div>
 
