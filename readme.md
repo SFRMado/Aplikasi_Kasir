@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=waving&height=260&text=Aplikasi%20Kasir&fontSize=58&fontAlignY=38&color=0:102A56,50:155E9A,100:087E9A&fontColor=FFFFFF&stroke=C9D1D9&strokeWidth=1.5&animation=twinkling">
-  <img src="https://capsule-render.vercel.app/api?type=waving&height=260&text=Aplikasi%20Kasir&fontSize=58&fontAlignY=38&color=0:102A56,50:155E9A,100:087E9A&fontColor=FFFFFF&stroke=C9D1D9&strokeWidth=1.5&animation=twinkling" alt="Aplikasi Kasir">
+  <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=waving&height=260&text=Aplikasi%20Kasir&fontSize=58&fontAlignY=38&color=0:102A56,50:155E9A,100:087E9A&fontColor=FFFFFF&stroke=C9D1D9&strokeWidth=1.5&animation=twinkling&v=20261214-1145">
+  <img src="https://capsule-render.vercel.app/api?type=waving&height=260&text=Aplikasi%20Kasir&fontSize=58&fontAlignY=38&color=0:102A56,50:155E9A,100:087E9A&fontColor=FFFFFF&stroke=C9D1D9&strokeWidth=1.5&animation=twinkling&v=20261214-1145" alt="Aplikasi Kasir">
 </picture>
 
 # <img src="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&weight=700&size=24&duration=2500&pause=900&color=22D3EE&center=true&vCenter=true&width=700&lines=Modern+Cashier+System;Fast.+Reliable.+Modular.;Built+for+Efficient+Transactions" alt="Typing title">
